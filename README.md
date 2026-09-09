@@ -9,7 +9,7 @@ deploy the folder as-is to GitHub Pages, Netlify, or any static host.
 wedding-site/
 ├── index.html        # all sections + inline SVG botanical line art
 ├── css/style.css     # design tokens, layout, day/evening themes
-├── js/main.js        # countdown, scroll reveals, lightbox, RSVP, theme toggle
+├── js/main.js        # countdown, scroll reveals, RSVP, theme toggle
 └── assets/           # optimised imagery + favicon
 ```
 
@@ -28,7 +28,7 @@ wedding-site/
   `prefers-reduced-motion`.
 - **Motifs** — hand-written inline SVG (`#sprig` lotus rosette, `#divider`
   mandala rule, `#branch` jaali column, `#bloom` mandala) used as section dividers
-  and margin accents. Recolour via `currentColor`. Gallery tiles and event cards
+  and margin accents. Recolour via `currentColor`. Event cards
   use a jharokha arch silhouette.
 
 ## Editing content
@@ -41,15 +41,15 @@ wedding-site/
 | RSVP address        | `js/main.js` → `RSVP_EMAIL`                                 |
 | Colours             | `css/style.css` → `:root` and `[data-theme='dark']` blocks  |
 
-Gallery images are AI-generated placeholders in the royal Rajasthani palette — swap the files
-in `assets/` (keep the filenames) or update the `<button class="shot">` entries.
 
 ## RSVP
 
 The form validates in the browser and then opens the guest's mail app with a
 pre-filled message. To collect responses automatically instead, point the `<form>`
 at a Formspree or Google Forms endpoint and delete the `mailto:` block in
-`js/main.js` (section 7).
+`js/main.js` (section 6).
+
+RSVP is currently disabled and displays a temporary notice on the website.
 
 ## Deploy to GitHub Pages
 

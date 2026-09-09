@@ -2,8 +2,7 @@
    ---------------------------------------------------------------
    1. Theme (day / evening)   2. Header + nav state
    3. Mobile menu             4. Countdown
-   5. Fade-in on scroll       6. Gallery lightbox
-   7. RSVP form (static — opens a pre-filled email)
+    5. Fade-in on scroll       6. RSVP form (static — opens a pre-filled email)
    --------------------------------------------------------------- */
 
 (function () {
@@ -142,62 +141,27 @@
     });
   }
 
-  /* ---------- 6. Gallery lightbox ---------- */
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCaption = document.getElementById('lbCaption');
-  var index = 0;
-  var lastFocused = null;
+  /* ---------- 6. Couple name reveal ---------- */
+  var coupleNames = document.getElementById('coupleNames');
 
-  function show(i) {
-    index = (i + shots.length) % shots.length;
-    var shot = shots[index];
-    lbImg.src = shot.dataset.src;
-    lbImg.alt = shot.querySelector('img').alt;
-    lbCaption.textContent = shot.dataset.caption || '';
+  function revealCoupleNames() {
+    coupleNames.classList.remove('names-revealed');
+    void coupleNames.offsetWidth;
+    coupleNames.classList.add('names-revealed');
   }
 
-  function openLightbox(i) {
-    lastFocused = document.activeElement;
-    show(i);
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-  }
-
-  shots.forEach(function (shot, i) {
-    shot.addEventListener('click', function () {
-      openLightbox(i);
-    });
-  });
-
-  document.getElementById('lbClose').addEventListener('click', closeLightbox);
-  document.getElementById('lbPrev').addEventListener('click', function () {
-    show(index - 1);
-  });
-  document.getElementById('lbNext').addEventListener('click', function () {
-    show(index + 1);
-  });
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
+  coupleNames.addEventListener('click', revealCoupleNames);
+  coupleNames.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    revealCoupleNames();
   });
 
   document.addEventListener('keydown', function (e) {
     if (!mobileMenu.hidden && e.key === 'Escape') setMenu(false);
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') show(index - 1);
-    if (e.key === 'ArrowRight') show(index + 1);
   });
 
-  /* ---------- 7. RSVP ----------
+  /* ---------- 6. RSVP ----------
      Static site: the form validates, then hands a pre-filled message to the
      guest's mail app. To collect replies automatically instead, point the
      <form> at a Formspree / Google Forms endpoint and remove the mailto call. */
@@ -268,4 +232,5 @@
     success.hidden = false;
     success.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+
 })();

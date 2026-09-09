@@ -6,7 +6,7 @@
     <title>Astha &amp; Shobhit — 17 &amp; 18 January 2027, Agra</title>
     <meta
       name="description"
-      content="Astha &amp; Shobhit are getting married in Agra on 17 &amp; 18 January 2027. Engagement, wedding events, gallery, travel and RSVP."
+      content="Astha &amp; Shobhit are getting married in Agra on 17 &amp; 18 January 2027. Engagement, wedding events, travel and RSVP."
     />
     <meta name="theme-color" content="#2A0F22" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -90,8 +90,7 @@
         </a>
 
         <nav class="nav" aria-label="Primary">
-            <a href="#events">Events</a>
-          <a href="#gallery">Gallery</a>
+          <a href="#events">Events</a>
           <a href="#travel">Travel</a>
           <a href="#rsvp" class="nav-cta">RSVP</a>
         </nav>
@@ -131,7 +130,6 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav aria-label="Mobile">
         <a href="#events">Events</a>
-        <a href="#gallery">Gallery</a>
         <a href="#travel">Travel</a>
         <a href="#rsvp">RSVP</a>
       </nav>
@@ -149,7 +147,13 @@
         <div class="hero-inner">
           <p class="eyebrow reveal">Together with their families</p>
 
-          <h1 class="couple reveal">
+          <h1
+            class="couple reveal"
+            id="coupleNames"
+            role="button"
+            tabindex="0"
+            aria-label="Reveal Astha and Shobhit's names"
+          >
             <span class="name">Astha</span>
             <span class="amp" aria-hidden="true">
               <svg class="line-art" viewBox="0 0 160 160"><use href="#bloom" /></svg>
@@ -158,13 +162,17 @@
             <span class="name">Shobhit</span>
           </h1>
 
-          <p class="hero-pre reveal">Engagement &mdash; 25 October 2026</p>
+          <!-- <a class="hero-date hero-date-link reveal" href="#events">
+            <span>25 October 2026</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Agra, Uttar Pradesh, India</span>
+          </a>
 
-          <p class="hero-date reveal">
+          <a class="hero-date hero-date-link reveal" href="#events">
             <span>17 &amp; 18 January 2027</span>
             <span class="dot" aria-hidden="true"></span>
-            <span>Agra, India</span>
-          </p>
+            <span>Agra, Uttar Pradesh, India</span>
+          </a> -->
 
           <svg class="line-art divider reveal" aria-hidden="true"><use href="#divider" /></svg>
 
@@ -176,6 +184,7 @@
           </div>
 
           <a class="btn reveal" href="#rsvp">RSVP</a>
+
         </div>
 
         <a class="scroll-cue" href="#events" aria-label="Scroll to the celebrations">
@@ -190,8 +199,8 @@
           <h2>Celebrations</h2>
           <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
           <p class="lede">
-            Three days, two venues, one very happy family. Timings are indicative — final
-            schedules will be shared with your invitation.
+            One venue, one very happy family. Timings are indicative — final
+            schedules will be shared with your invitation personally. Dress codes are suggestions, not rules.
           </p>
         </header>
 
@@ -216,10 +225,10 @@
           </div>
         </div>
 
-        <div class="day reveal">
+        <div class="day reveal details-hidden">
           <div class="day-head">
             <h3>Sunday, 17 January 2027</h3>
-            <p>JR Grand Resort, Agra</p>
+            <!-- <p>JR Grand Resort, Agra</p> -->
           </div>
           <div class="event-cards">
             <article class="event-card">
@@ -246,10 +255,10 @@
           </div>
         </div>
 
-        <div class="day reveal">
+        <div class="day reveal details-hidden">
           <div class="day-head">
             <h3>Monday, 18 January 2027</h3>
-            <p>JR Grand Resort, Agra</p>
+            <!-- <p>JR Grand Resort, Agra</p> -->
           </div>
           <div class="event-cards">
             <article class="event-card">
@@ -277,39 +286,6 @@
               </a>
             </article>
           </div>
-        </div>
-      </section>
-
-      <!-- ── Gallery ───────────────────────────────────────────────── -->
-      <section class="section gallery" id="gallery">
-        <header class="section-head reveal">
-          <p class="eyebrow">Moments</p>
-          <h2>Gallery</h2>
-          <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
-        </header>
-
-        <div class="grid" id="galleryGrid">
-          <button class="shot reveal tall" data-src="assets/g1-mandap.jpg" data-caption="The mandap, dressed in ivory and blush">
-            <img src="assets/g1-mandap.jpg" alt="Ivory draped mandap with blush roses and greenery" loading="lazy" width="1200" height="1800" />
-          </button>
-          <button class="shot reveal" data-src="assets/g3-table.jpg" data-caption="Table settings for the reception dinner">
-            <img src="assets/g3-table.jpg" alt="Ivory table setting with gold-rimmed glassware and blush roses" loading="lazy" width="1400" height="933" />
-          </button>
-          <button class="shot reveal tall" data-src="assets/g2-mehendi.jpg" data-caption="Mehendi, the morning before">
-            <img src="assets/g2-mehendi.jpg" alt="Henna patterns on hands resting on embroidered ivory fabric" loading="lazy" width="1200" height="1800" />
-          </button>
-          <button class="shot reveal tall" data-src="assets/g4-haldi.jpg" data-caption="Haldi, marigolds and brass">
-            <img src="assets/g4-haldi.jpg" alt="Brass bowls of haldi with marigolds and rose petals on ivory cloth" loading="lazy" width="1200" height="1800" />
-          </button>
-          <button class="shot reveal" data-src="assets/g6-sangeet.jpg" data-caption="Sangeet, once the lights come on">
-            <img src="assets/g6-sangeet.jpg" alt="Candles and fairy lights above a garland of eucalyptus and roses" loading="lazy" width="1400" height="933" />
-          </button>
-          <button class="shot reveal" data-src="assets/g5-agra.jpg" data-caption="Agra, at first light">
-            <img src="assets/g5-agra.jpg" alt="The Taj Mahal in soft morning mist seen through blossom branches" loading="lazy" width="1600" height="1066" />
-          </button>
-          <button class="shot reveal tall" data-src="assets/hero-botanical.jpg" data-caption="Eucalyptus and blush garden roses">
-            <img src="assets/hero-botanical.jpg" alt="Eucalyptus sprigs and a pale blush garden rose resting on ivory silk" loading="lazy" width="1600" height="2400" />
-          </button>
         </div>
       </section>
 
@@ -346,51 +322,52 @@
           <div class="travel-col reveal">
             <h3>Where to stay</h3>
             <ul class="stay">
-              <li>
+              <!-- <li>
                 <span class="stay-name">JR Grand Resort</span>
                 <span class="stay-note">Wedding venue · rooms held for outstation guests</span>
                 <a class="link" href="https://maps.app.goo.gl/7mtVTiUpmzmjYb7a7" target="_blank" rel="noopener">
                   View on map
                 </a>
-              </li>
+              </li> -->
               <li>
                 <span class="stay-name">Hotel The City Square</span>
-                <span class="stay-note">Engagement venue · close to the Khandari crossing</span>
+                <span class="stay-note">Engagement venue · Next to the Khandari crossing</span>
                 <a class="link" href="https://maps.app.goo.gl/XhMHdGV2ANtVeN4V6" target="_blank" rel="noopener">
                   View on map
                 </a>
               </li>
             </ul>
-            <p class="note">
+            <!-- <p class="note">
               Mention "Astha &amp; Shobhit" when booking — we will share the room block details
               with your invitation.
+            </p> -->
+            <p class="note">
+              If you want a stay please get in touch with the Point of contact mentioned in your invitation. 
             </p>
           </div>
 
           <figure class="travel-figure reveal">
-            <img
+            <!-- <img
               src="assets/g5-agra.jpg"
               alt="The Taj Mahal at sunrise, seen across the Yamuna through blossoms"
               width="1600"
               height="1066"
               loading="lazy"
-            />
-            <figcaption>Do keep a morning free for the Taj. It is worth the early alarm.</figcaption>
+            /> -->
+            <figcaption>Suggestion: Do keep a morning free for the Taj. It is worth the early alarm.</figcaption>
           </figure>
         </div>
       </section>
 
       <!-- ── RSVP ──────────────────────────────────────────────────── -->
       <section class="section rsvp" id="rsvp">
-        <svg class="line-art branch branch-left" aria-hidden="true"><use href="#branch" /></svg>
-
         <header class="section-head reveal">
           <p class="eyebrow">Kindly reply by 15 December 2026</p>
           <h2>RSVP</h2>
           <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
         </header>
 
-        <form class="rsvp-form reveal" id="rsvpForm" novalidate>
+        <form class="rsvp-form reveal blurred-rsvp" id="rsvpForm" novalidate>
           <div class="field">
             <label for="guestName">Your name</label>
             <input id="guestName" name="guestName" type="text" autocomplete="name" required />
@@ -471,27 +448,11 @@
       <p class="footer-names">Astha &amp; Shobhit</p>
       <p class="footer-meta">17 &amp; 18 January 2027 · JR Grand Resort, Agra</p>
       <p class="footer-contact">
-        Questions? Write to
-        <a href="mailto:rsvp@asthaandshobhit.com">rsvp@asthaandshobhit.com</a>
+        <!-- Questions? Write to -->
+        <!-- <a href="mailto:rsvp@asthaandshobhit.com">rsvp@asthaandshobhit.com</a> -->
+         <a>Crafted by Shobhit Srivastava with ❤️</a> 
       </p>
     </footer>
-
-    <!-- ── Lightbox ────────────────────────────────────────────────── -->
-    <div class="lightbox" id="lightbox" hidden>
-      <button class="lb-close" id="lbClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous image">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      </button>
-      <figure class="lb-figure">
-        <img id="lbImg" src="" alt="" />
-        <figcaption id="lbCaption"></figcaption>
-      </figure>
-      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next image">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-      </button>
-    </div>
 
     <script src="js/main.js"></script>
   <script data-pplx-inline-edit>
