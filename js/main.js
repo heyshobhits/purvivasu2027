@@ -12,6 +12,7 @@
 
   /* ---------- 1. Theme ---------- */
   var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var themeToggle = document.getElementById('themeToggle');
   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
   var theme = prefersDark.matches ? 'dark' : 'light';
@@ -89,8 +90,8 @@
     if (e.target.tagName === 'A') setMenu(false);
   });
 
-  /* ---------- 4. Countdown to the wedding ---------- */
-  var target = new Date('2027-01-17T11:00:00+05:30').getTime();
+  /* ---------- 4. Countdown to the engagement ---------- */
+  var target = new Date('2026-10-25T10:00:00+05:30').getTime();
   var nums = {};
   document.querySelectorAll('#countdown .num').forEach(function (el) {
     nums[el.dataset.unit] = el;
@@ -109,10 +110,22 @@
       return;
     }
     var s = Math.floor(diff / 1000);
-    nums.days.textContent = pad(Math.floor(s / 86400));
-    nums.hours.textContent = pad(Math.floor(s / 3600) % 24);
-    nums.minutes.textContent = pad(Math.floor(s / 60) % 60);
-    nums.seconds.textContent = pad(s % 60);
+    setUnit('days', Math.floor(s / 86400));
+    setUnit('hours', Math.floor(s / 3600) % 24);
+    setUnit('minutes', Math.floor(s / 60) % 60);
+    setUnit('seconds', s % 60);
+  }
+
+  function setUnit(key, value) {
+    var el = nums[key];
+    if (!el) return;
+    var next = pad(value);
+    if (el.textContent === next) return;
+    el.textContent = next;
+    if (reduceMotion.matches) return;
+    el.classList.remove('is-ticking');
+    void el.offsetWidth;
+    el.classList.add('is-ticking');
   }
   tick();
   setInterval(tick, 1000);
@@ -125,7 +138,7 @@
         entries.forEach(function (entry, i) {
           if (!entry.isIntersecting) return;
           var el = entry.target;
-          el.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
+          el.style.transitionDelay = Math.min(i * 110, 440) + 'ms';
           el.classList.add('is-visible');
           revealObserver.unobserve(el);
         });
@@ -161,7 +174,64 @@
     if (!mobileMenu.hidden && e.key === 'Escape') setMenu(false);
   });
 
-  /* ---------- 6. RSVP ----------
+  /* ---------- 7. Parallax, scroll progress, reactive mandala ---------- */
+  var parallaxEls = Array.prototype.slice.call(
+    document.querySelectorAll('[data-parallax]')
+  );
+  var progressBar = document.getElementById('scrollProgress');
+  var mandala = document.getElementById('heroMandala');
+  var pointerX = 0;
+  var pointerY = 0;
+  var frame = 0;
+
+  function draw() {
+    frame = 0;
+    var viewportH = window.innerHeight;
+
+    if (progressBar) {
+      var scrollable = document.documentElement.scrollHeight - viewportH;
+      var ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+      progressBar.style.transform = 'scaleX(' + Math.min(Math.max(ratio, 0), 1) + ')';
+    }
+
+    if (reduceMotion.matches) return;
+
+    for (var i = 0; i < parallaxEls.length; i++) {
+      var el = parallaxEls[i];
+      var rect = el.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > viewportH + 200) continue;
+      var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+      var centreOffset = rect.top + rect.height / 2 - viewportH / 2;
+      var shift = -centreOffset * speed;
+      if (el === mandala) shift += pointerY * 14;
+      el.style.setProperty('--py', shift.toFixed(1) + 'px');
+    }
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  draw();
+
+  if (mandala && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener(
+      'pointermove',
+      function (e) {
+        pointerX = e.clientX / window.innerWidth - 0.5;
+        pointerY = e.clientY / window.innerHeight - 0.5;
+        if (reduceMotion.matches) return;
+        mandala.style.opacity = String(0.16 + Math.abs(pointerX) * 0.14);
+        schedule();
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- 8. RSVP ----------
      Static site: the form validates, then hands a pre-filled message to the
      guest's mail app. To collect replies automatically instead, point the
      <form> at a Formspree / Google Forms endpoint and remove the mailto call. */

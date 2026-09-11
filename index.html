@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Astha &amp; Shobhit — 17 &amp; 18 January 2027, Agra</title>
+    <title>Astha &amp; Shobhit — 25 October 2026, Agra</title>
     <meta
       name="description"
-      content="Astha &amp; Shobhit are getting married in Agra on 17 &amp; 18 January 2027. Engagement, wedding events, travel and RSVP."
+      content="Astha &amp; Shobhit are getting engaged in Agra on 25 October 2026. The invitation, the day, travel and RSVP."
     />
     <meta name="theme-color" content="#2A0F22" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -21,6 +21,7 @@
   </head>
   <body>
     <a class="skip-link" href="#hero">Skip to content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ── SVG sprite: Rajasthani line motifs (paisley, mandala, jaali) ─ -->
     <svg class="sprite" aria-hidden="true" focusable="false">
@@ -75,6 +76,12 @@
         <path d="M38 122c3-14 8-24 15-31 7-7 15-8 21-2 6 6 5 14-2 21-7 7-20 12-34 12Z" />
         <path d="M38 38c14 3 24 8 31 15 7 7 8 15 2 21-6 6-14 5-21-2C43 65 38 52 38 38Z" />
       </symbol>
+
+      <symbol id="arch" viewBox="0 0 200 300">
+        <path d="M10 300V120C10 60 50 14 100 14s90 46 90 106v180" />
+        <path d="M24 300V122c0-52 34-92 76-92s76 40 76 92v178" />
+        <path d="M100 30v-18M92 12h16" />
+      </symbol>
     </svg>
 
     <!-- ── Header ─────────────────────────────────────────────────── -->
@@ -90,7 +97,8 @@
         </a>
 
         <nav class="nav" aria-label="Primary">
-          <a href="#events">Events</a>
+          <a href="#invitation">Invitation</a>
+          <a href="#events">The day</a>
           <a href="#travel">Travel</a>
           <a href="#rsvp" class="nav-cta">RSVP</a>
         </nav>
@@ -129,7 +137,8 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav aria-label="Mobile">
-        <a href="#events">Events</a>
+        <a href="#invitation">Invitation</a>
+        <a href="#events">The day</a>
         <a href="#travel">Travel</a>
         <a href="#rsvp">RSVP</a>
       </nav>
@@ -139,10 +148,24 @@
     <main>
       <!-- ── Hero ──────────────────────────────────────────────────── -->
       <section class="hero" id="hero">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="assets/hero-botanical.jpg"
+            alt=""
+            width="1600"
+            height="1066"
+            fetchpriority="high"
+            data-parallax="0.18"
+          />
+          <div class="hero-veil"></div>
+        </div>
+
         <svg class="line-art branch branch-left" aria-hidden="true"><use href="#branch" /></svg>
         <svg class="line-art branch branch-right" aria-hidden="true"><use href="#branch" /></svg>
 
-        <svg class="line-art hero-mandala" aria-hidden="true"><use href="#bloom" /></svg>
+        <svg class="line-art hero-mandala" id="heroMandala" aria-hidden="true" data-parallax="-0.12">
+          <use href="#bloom" />
+        </svg>
 
         <div class="hero-inner">
           <p class="eyebrow reveal">Together with their families</p>
@@ -162,19 +185,15 @@
             <span class="name">Shobhit</span>
           </h1>
 
-          <!-- <a class="hero-date hero-date-link reveal" href="#events">
-            <span>25 October 2026</span>
+          <a class="hero-date hero-date-link reveal" href="#events">
+            <span>Sunday, 25 October 2026</span>
             <span class="dot" aria-hidden="true"></span>
-            <span>Agra, Uttar Pradesh, India</span>
+            <span>Agra, Uttar Pradesh</span>
           </a>
 
-          <a class="hero-date hero-date-link reveal" href="#events">
-            <span>17 &amp; 18 January 2027</span>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Agra, Uttar Pradesh, India</span>
-          </a> -->
-
           <svg class="line-art divider reveal" aria-hidden="true"><use href="#divider" /></svg>
+
+          <p class="countdown-label reveal">Counting down to the engagement</p>
 
           <div class="countdown reveal" id="countdown" aria-live="polite">
             <div class="unit"><span class="num" data-unit="days">—</span><span class="label">Days</span></div>
@@ -184,108 +203,119 @@
           </div>
 
           <a class="btn reveal" href="#rsvp">RSVP</a>
-
         </div>
 
-        <a class="scroll-cue" href="#events" aria-label="Scroll to the celebrations">
+        <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
           <span></span>
         </a>
       </section>
 
-      <!-- ── Events ────────────────────────────────────────────────── -->
+      <!-- ── Invitation note ───────────────────────────────────────── -->
+      <section class="section invitation" id="invitation">
+        <svg class="line-art invite-arch" aria-hidden="true"><use href="#arch" /></svg>
+
+        <div class="invite-card reveal">
+          <svg class="line-art invite-sprig" aria-hidden="true"><use href="#sprig" /></svg>
+          <p class="eyebrow">An invitation</p>
+          <h2>Come, be with us</h2>
+          <p class="invite-lede">
+            After a great many cups of chai and a great deal of persuading of parents,
+            we are getting engaged — and the day only means something with the people
+            we love in the room.
+          </p>
+          <p class="invite-lede">
+            Come for the rings, stay for the food, and please do not leave early. There
+            will be far too many photographs and we would like you in all of them.
+          </p>
+          <p class="invite-sign">Astha &amp; Shobhit</p>
+        </div>
+      </section>
+
+      <!-- ── The day ───────────────────────────────────────────────── -->
       <section class="section events" id="events">
         <header class="section-head reveal">
-          <p class="eyebrow">Save the dates</p>
-          <h2>Celebrations</h2>
+          <p class="eyebrow">Save the date</p>
+          <h2>The day</h2>
           <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
           <p class="lede">
             One venue, one very happy family. Timings are indicative — final
-            schedules will be shared with your invitation personally. Dress codes are suggestions, not rules.
+            schedules will be shared with your invitation personally. Dress codes are
+            suggestions, not rules.
           </p>
         </header>
 
-        <div class="day reveal">
-          <div class="day-head">
-            <h3>Sunday, 25 October 2026</h3>
-            <p>Hotel The City Square, Agra</p>
+        <div class="glance" role="list">
+          <div class="glance-item reveal" role="listitem">
+            <span class="glance-label">Date</span>
+            <span class="glance-value">25 October 2026</span>
+            <span class="glance-note">Sunday</span>
           </div>
-          <div class="event-cards">
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Engagement &amp; Ring Ceremony</h4>
-              <p class="meta">10:00 am onwards · Grand Ballroom</p>
-              <p>
-                A morning of rings, blessings and a long, unhurried lunch. Semi-formal,
-                in pastels if you are feeling festive.
-              </p>
+          <div class="glance-item reveal" role="listitem">
+            <span class="glance-label">Time</span>
+            <span class="glance-value">10:00 am</span>
+            <span class="glance-note">Onwards</span>
+          </div>
+          <div class="glance-item reveal" role="listitem">
+            <span class="glance-label">Venue</span>
+            <span class="glance-value">Hotel The City Square</span>
+            <span class="glance-note">Agra, Uttar Pradesh</span>
+          </div>
+        </div>
+
+        <div class="day-feature reveal">
+          <figure class="day-figure">
+            <img
+              src="assets/g1-mandap.jpg"
+              alt="A marigold and rose mandap set for the ceremony"
+              width="1600"
+              height="1066"
+              loading="lazy"
+              data-parallax="0.08"
+            />
+          </figure>
+
+          <article class="day-panel">
+            <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
+            <h3>Engagement &amp; Ring Ceremony</h3>
+            <p class="meta">10:00 am onwards · Grand Ballroom</p>
+            <p>
+              A morning of rings, blessings and a long, unhurried lunch. Semi-formal,
+              in pastels if you are feeling festive.
+            </p>
+            <div class="day-actions">
               <a class="link" href="https://maps.app.goo.gl/XhMHdGV2ANtVeN4V6" target="_blank" rel="noopener">
                 View on map
               </a>
-            </article>
-          </div>
+              <a class="link" href="#rsvp">Tell us you are coming</a>
+            </div>
+          </article>
         </div>
 
-        <div class="day reveal details-hidden">
-          <div class="day-head">
-            <h3>Sunday, 17 January 2027</h3>
-            <!-- <p>JR Grand Resort, Agra</p> -->
-          </div>
-          <div class="event-cards">
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Mehendi</h4>
-              <p class="meta">11:00 am · Garden Lawn</p>
-              <p>Henna, dholak and a lot of shade under the neem trees. Wear bright colours.</p>
-            </article>
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Haldi</h4>
-              <p class="meta">3:30 pm · Poolside Courtyard</p>
-              <p>Turmeric, marigolds and no white outfits, please. You have been warned.</p>
-            </article>
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Sangeet</h4>
-              <p class="meta">8:00 pm · Banquet Hall</p>
-              <p>
-                Performances, a dance floor that will not close early, and dinner served
-                through the night.
-              </p>
-            </article>
-          </div>
-        </div>
+        <!-- The January 2027 wedding days are intentionally not published yet.
+             The markup for Mehendi / Haldi / Sangeet / Baraat / Varmala / Pheras
+             lives on the feature/engagement_fix branch history and can be restored
+             here when the family is ready to share it. -->
+      </section>
 
-        <div class="day reveal details-hidden">
-          <div class="day-head">
-            <h3>Monday, 18 January 2027</h3>
-            <!-- <p>JR Grand Resort, Agra</p> -->
-          </div>
-          <div class="event-cards">
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Baraat</h4>
-              <p class="meta">7:30 pm · Main Entrance</p>
-              <p>The procession arrives — dhol, lights and the longest walk of Shobhit's life.</p>
-            </article>
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Varmala</h4>
-              <p class="meta">10:30 pm · Stage, Grand Lawn</p>
-              <p>Garlands exchanged, cameras everywhere. Dinner is served through the evening.</p>
-            </article>
-            <article class="event-card">
-              <svg class="line-art card-sprig" aria-hidden="true"><use href="#sprig" /></svg>
-              <h4>Pheras</h4>
-              <p class="meta">After midnight · Covered Hall</p>
-              <p>
-                The quiet centre of it all — seven rounds, indoors and warm. Blankets will be
-                waiting for everyone who stays.
-              </p>
-              <a class="link" href="https://maps.app.goo.gl/7mtVTiUpmzmjYb7a7" target="_blank" rel="noopener">
-                View on map
-              </a>
-            </article>
-          </div>
+      <!-- ── Parallax band ─────────────────────────────────────────── -->
+      <section class="band" aria-labelledby="bandTitle">
+        <div class="band-media" aria-hidden="true">
+          <img
+            src="assets/g5-agra.jpg"
+            alt=""
+            width="1600"
+            height="1066"
+            loading="lazy"
+            data-parallax="0.22"
+          />
+        </div>
+        <div class="band-inner reveal">
+          <p class="eyebrow">The city</p>
+          <h2 id="bandTitle">Agra in October</h2>
+          <p>
+            Cool mornings, warm afternoons, and a monument down the road that you have
+            almost certainly seen in a photograph. Keep a morning free for it.
+          </p>
         </div>
       </section>
 
@@ -297,36 +327,38 @@
           <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
         </header>
 
-        <div class="travel-grid">
-          <div class="travel-col reveal">
-            <h3>Reaching Agra</h3>
-            <dl class="info">
-              <dt>By train</dt>
-              <dd>
-                Agra Cantt (AGC) and Raja ki mandi (RKM) both are the stations. Book early for January.
-              </dd>
-              <dt>By road</dt>
-              <dd>
-                About 3 to 3.5 hours from Delhi on the Yamuna Expressway and 4 to 4.5 hours from Lucknow on the Agra-Lucknow expressway. Car or bus, both are options.
-              </dd>
-              <dt>By air</dt>
-              <dd>
-                Fly into Delhi (DEL), then train or car. Agra's own airport has limited
-                connections.
-              </dd>
-            </dl>
-          </div>
+        <div class="route-grid">
+          <article class="route-card reveal">
+            <span class="route-index" aria-hidden="true">01</span>
+            <h3>By train</h3>
+            <p>
+              Agra Cantt (AGC) and Raja ki mandi (RKM) both are the stations. Book early
+              for October.
+            </p>
+          </article>
+          <article class="route-card reveal">
+            <span class="route-index" aria-hidden="true">02</span>
+            <h3>By road</h3>
+            <p>
+              About 3 to 3.5 hours from Delhi on the Yamuna Expressway and 4 to 4.5 hours
+              from Lucknow on the Agra-Lucknow expressway. Car or bus, both are options.
+            </p>
+          </article>
+          <article class="route-card reveal">
+            <span class="route-index" aria-hidden="true">03</span>
+            <h3>By air</h3>
+            <p>
+              Fly into Delhi (DEL), then train or car. Agra's own airport has limited
+              connections.
+            </p>
+          </article>
+        </div>
 
-          <div class="travel-col reveal">
+        <div class="stay-panel reveal">
+          <svg class="line-art stay-arch" aria-hidden="true"><use href="#arch" /></svg>
+          <div class="stay-body">
             <h3>Where to stay</h3>
             <ul class="stay">
-              <!-- <li>
-                <span class="stay-name">JR Grand Resort</span>
-                <span class="stay-note">Wedding venue · rooms held for outstation guests</span>
-                <a class="link" href="https://maps.app.goo.gl/7mtVTiUpmzmjYb7a7" target="_blank" rel="noopener">
-                  View on map
-                </a>
-              </li> -->
               <li>
                 <span class="stay-name">Hotel The City Square</span>
                 <span class="stay-note">Engagement venue · Next to the Khandari crossing, Agra.</span>
@@ -335,25 +367,11 @@
                 </a>
               </li>
             </ul>
-            <!-- <p class="note">
-              Mention "Astha &amp; Shobhit" when booking — we will share the room block details
-              with your invitation.
-            </p> -->
             <p class="note">
-              If you want a stay please get in touch with the Point of contact mentioned in your invitation. 
+              If you want a stay please get in touch with the Point of contact mentioned in
+              your invitation.
             </p>
           </div>
-
-          <figure class="travel-figure reveal">
-            <!-- <img
-              src="assets/g5-agra.jpg"
-              alt="The Taj Mahal at sunrise, seen across the Yamuna through blossoms"
-              width="1600"
-              height="1066"
-              loading="lazy"
-            /> -->
-            <figcaption>Suggestion: Do keep a morning free for the Taj. It is worth the early alarm.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -361,11 +379,11 @@
       <section class="section rsvp" id="rsvp">
         <header class="section-head reveal">
           <h2>RSVP</h2>
-          <p class="eyebrow">Kindly reply by 15 December 2026</p>
+          <p class="eyebrow">Kindly reply by 30 September 2026</p>
           <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
         </header>
 
-        <form class="rsvp-form reveal blurred-rsvp" id="rsvpForm" novalidate>
+        <form class="rsvp-form reveal" id="rsvpForm" novalidate>
           <div class="field">
             <label for="guestName">Your name</label>
             <input id="guestName" name="guestName" type="text" autocomplete="name" required />
@@ -393,18 +411,6 @@
             <input id="guests" name="guests" type="number" min="1" max="10" value="1" />
           </div>
 
-          <fieldset class="field field-wide">
-            <legend>Which events will you attend?</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="events" value="Engagement" /><span>Engagement</span></label>
-              <label><input type="checkbox" name="events" value="Mehendi" /><span>Mehendi</span></label>
-              <label><input type="checkbox" name="events" value="Haldi" /><span>Haldi</span></label>
-              <label><input type="checkbox" name="events" value="Sangeet" /><span>Sangeet</span></label>
-              <label><input type="checkbox" name="events" value="Baraat &amp; Varmala" /><span>Baraat &amp; Varmala</span></label>
-              <label><input type="checkbox" name="events" value="Pheras" /><span>Pheras</span></label>
-            </div>
-          </fieldset>
-
           <div class="field">
             <label for="meal">Meal preference</label>
             <select id="meal" name="meal">
@@ -415,7 +421,7 @@
           </div>
 
           <div class="field">
-            <label for="song">A song for the sangeet</label>
+            <label for="song">A song you would love to hear</label>
             <input id="song" name="song" type="text" placeholder="Optional" />
           </div>
 
@@ -444,342 +450,12 @@
     <footer class="site-footer">
       <svg class="line-art divider" aria-hidden="true"><use href="#divider" /></svg>
       <p class="footer-names">Astha &amp; Shobhit</p>
-      <p class="footer-meta">17 &amp; 18 January 2027 · JR Grand Resort, Agra</p>
+      <p class="footer-meta">25 October 2026 · Hotel The City Square, Agra</p>
       <p class="footer-contact">
-        <!-- Questions? Write to -->
-        <!-- <a href="mailto:rsvp@asthaandshobhit.com">rsvp@asthaandshobhit.com</a> -->
-         <a>Crafted by Shobhit Srivastava with ❤️</a> 
+        <a>Crafted by Shobhit Srivastava with ❤️</a>
       </p>
     </footer>
 
     <script src="js/main.js"></script>
-  <script data-pplx-inline-edit>
-(function () {
-  if (window === window.top) return;
-
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
-  const MAX_FONT_BYTES = 500 * 1024;
-  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-  let scrollForwarding = false;
-  let scrollRaf = 0;
-  let trustedTopOrigin = null;
-
-  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-  // across multiple labels.
-  function matchesAllowedOrigin(origin) {
-    if (!origin) return false;
-    for (const entry of allowedParentOrigins) {
-      if (!entry.includes("*")) {
-        if (entry === origin) return true;
-        continue;
-      }
-      const pattern = new RegExp(
-        "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
-      );
-      if (pattern.test(origin)) return true;
-    }
-    return false;
-  }
-
-  // Trust decision: when the sender is same-origin-visible (event.origin is a
-  // real origin like https://www.perplexity.ai) we trust event.origin directly.
-  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-  // broker's stamped `parentOrigin` to identify the top window. The fallback
-  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-  // on the response path (see postToTrustedTop) to ensure replies can't be
-  // delivered to anyone but the actual top window of that claimed origin.
-  function getTrustedParentOrigin(event) {
-    const forwardedParentOrigin =
-      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
-    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
-    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-  }
-
-  // All responses go to window.top with targetOrigin = the allowlisted origin.
-  // An attacker that iframes us inside their own null-origin broker can claim
-  // any parentOrigin they like, but the browser will drop the reply whenever
-  // the real top's origin doesn't match — so the screenshot never leaves.
-  function postToTrustedTop(message) {
-    if (!trustedTopOrigin) return;
-    try {
-      window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
-  }
-
-  function inlineAll(original, clone) {
-    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-    try {
-      const computedStyle = getComputedStyle(original);
-      // cssText on a computed style is the serialized declaration in modern
-      // Chromium/Safari — a single read beats enumerating ~400 longhand
-      // properties. Firefox returns "" here, so we fall back on empty.
-      const serialized = computedStyle.cssText;
-      if (serialized) {
-        clone.style.cssText = serialized;
-      } else {
-        const parts = new Array(computedStyle.length);
-        for (let index = 0; index < computedStyle.length; index += 1) {
-          const property = computedStyle[index];
-          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
-        }
-        clone.style.cssText = parts.join("");
-      }
-    } catch (_error) {}
-
-    const originalChildren = original.children;
-    const clonedChildren = clone.children;
-    for (
-      let index = 0;
-      index < originalChildren.length && index < clonedChildren.length;
-      index += 1
-    ) {
-      inlineAll(originalChildren[index], clonedChildren[index]);
-    }
-  }
-
-  function extractFontUrl(srcValue) {
-    const matches = [
-      ...srcValue.matchAll(
-        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-      ),
-    ];
-    if (matches.length === 0) return null;
-    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
-    if (woff2) return woff2[1];
-    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
-    if (woff) return woff[1];
-    return matches[0][1];
-  }
-
-  // Cache resolved font URL -> data URI across captures. Fonts on a page
-  // essentially never change, and a batch run emits multiple captures back to
-  // back — without this we'd refetch + re-base64 every time.
-  const fontDataUriCache = new Map();
-  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-  async function fetchAsDataUri(url) {
-    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-    let dataUri = null;
-    try {
-      const response = await fetch(url, { mode: "cors", credentials: "omit" });
-      if (response.ok) {
-        const blob = await response.blob();
-        if (blob.size <= MAX_FONT_BYTES) {
-          dataUri = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () =>
-              resolve(typeof reader.result === "string" ? reader.result : null);
-            reader.onerror = () => resolve(null);
-            reader.readAsDataURL(blob);
-          });
-        }
-      }
-    } catch (_error) {
-      dataUri = null;
-    }
-    fontDataUriCache.set(url, dataUri);
-    return dataUri;
-  }
-
-  function collectFontFaceRuleTexts() {
-    const rules = [];
-    for (const sheet of document.styleSheets) {
-      let cssRules;
-      try {
-        cssRules = sheet.cssRules;
-      } catch (_error) {
-        continue;
-      }
-      if (!cssRules) continue;
-      for (const rule of cssRules) {
-        const cssText = rule.cssText || "";
-        if (cssText.startsWith("@font-face")) rules.push(cssText);
-      }
-    }
-    return rules;
-  }
-
-  async function buildInlinedFontCss() {
-    const ruleTexts = collectFontFaceRuleTexts();
-    if (ruleTexts.length === 0) return null;
-
-    const resolved = ruleTexts.map((cssText) => {
-      if (!SRC_DECLARATION_RE.test(cssText)) return null;
-      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-      if (!srcMatch) return null;
-      const url = extractFontUrl(srcMatch[1]);
-      if (!url) return null;
-      try {
-        return { cssText, url: new URL(url, document.baseURI).href };
-      } catch (_error) {
-        return null;
-      }
-    });
-
-    const dataUris = await Promise.all(
-      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
-    );
-
-    const inlined = [];
-    let totalBytes = 0;
-    for (let index = 0; index < resolved.length; index += 1) {
-      const entry = resolved[index];
-      const dataUri = dataUris[index];
-      if (!entry || !dataUri) continue;
-      const approxBytes = dataUri.length * 0.75;
-      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-      totalBytes += approxBytes;
-      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
-    }
-    return inlined.length > 0 ? inlined.join("\n") : null;
-  }
-
-  function stripExternal(clone) {
-    const images = clone.querySelectorAll("img");
-    for (let index = 0; index < images.length; index += 1) {
-      const src = images[index].getAttribute("src");
-      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
-    }
-
-    const elements = clone.querySelectorAll("*");
-    for (let index = 0; index < elements.length; index += 1) {
-      const style = elements[index].style.cssText;
-      if (style && style.includes("url(")) {
-        elements[index].style.cssText = style.replace(
-          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-          "none",
-        );
-      }
-    }
-  }
-
-  function emitScroll() {
-    scrollRaf = 0;
-    if (!scrollForwarding) return;
-    postToTrustedTop({
-      type: "INLINE_EDIT_SCROLL",
-      scrollX: window.scrollX,
-      scrollY: window.scrollY,
-    });
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollForwarding || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(emitScroll);
-    },
-    { passive: true, capture: true },
-  );
-
-  async function handleCaptureRequest(event) {
-    const requestId = event.data.requestId;
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    function postResult(dataUrl) {
-      postToTrustedTop({
-        type: "INLINE_EDIT_SCREENSHOT_RESULT",
-        requestId,
-        dataUrl,
-        scrollX,
-        scrollY,
-      });
-    }
-
-    try {
-      // Wait for any pending web fonts to resolve so both inline metrics and
-      // the @font-face inlining below see the same loaded faces.
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch (_error) {}
-      }
-
-      const clone = document.documentElement.cloneNode(true);
-      inlineAll(document.documentElement, clone);
-
-      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
-      for (let index = 0; index < removedNodes.length; index += 1) {
-        removedNodes[index].remove();
-      }
-
-      stripExternal(clone);
-
-      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-      // can resolve them — external font URLs aren't fetched during
-      // foreignObject rendering, which would otherwise force a fallback face
-      // and change text metrics.
-      const inlinedFontCss = await buildInlinedFontCss();
-      if (inlinedFontCss) {
-        const styleEl = document.createElement("style");
-        styleEl.textContent = inlinedFontCss;
-        const head = clone.querySelector("head");
-        if (head) head.appendChild(styleEl);
-        else clone.insertBefore(styleEl, clone.firstChild);
-      }
-
-      const html = new XMLSerializer().serializeToString(clone);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        '<foreignObject width="100%" height="100%">' +
-        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-        html +
-        "</div></div></foreignObject></svg>";
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        postResult(canvas.toDataURL("image/png"));
-      };
-      image.onerror = function () {
-        postResult(null);
-      };
-      image.src = svgUrl;
-    } catch (_error) {
-      postResult(null);
-    }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!event.data) return;
-    // Only accept messages from the direct parent frame. Blocks sibling /
-    // unrelated-window postMessage senders that could otherwise reach us.
-    if (event.source !== window.parent) return;
-
-    const trustedParentOrigin = getTrustedParentOrigin(event);
-    if (!trustedParentOrigin) return;
-    trustedTopOrigin = trustedParentOrigin;
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-      scrollForwarding = true;
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-      scrollForwarding = false;
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
-      return;
-    }
-
-    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-    handleCaptureRequest(event);
-  });
-})();
-
-
-</script></body>
+  </body>
 </html>
