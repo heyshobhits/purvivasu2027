@@ -806,6 +806,95 @@
         font-style: italic;
       }
 
+      .timeline-day-group {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .timeline-day-group + .timeline-day-group {
+        margin-top: 14px;
+      }
+
+      .timeline-day-heading {
+        margin: 0 0 2px -24px;
+        padding: 7px 16px;
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 8px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(90deg, var(--pastel-marigold), var(--pastel-blush));
+        border: 1px solid var(--border-gold-strong);
+        color: var(--ink);
+        font-size: 0.96rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .contact-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 18px auto 22px;
+      }
+
+      .contact-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: var(--radius-pill);
+        border: 1.5px solid var(--border-gold-strong);
+        background: rgba(255, 252, 247, 0.94);
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      }
+
+      .contact-pill:hover,
+      .contact-pill:focus-visible {
+        background: var(--gold-pale);
+        border-color: var(--gold-deep);
+        transform: translateY(-2px);
+      }
+
+      .swagat-box {
+        margin: 22px auto 14px;
+        padding: 20px 22px;
+        max-width: 520px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 252, 247, 0.88);
+        border: 1px solid var(--border-gold);
+      }
+
+      .swagat-label {
+        margin: 0 0 6px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-deep);
+      }
+
+      .swagat-names {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .swagat-sub {
+        margin: 2px 0 0;
+        font-size: 1rem;
+        color: var(--ink-muted);
+      }
+
       .timeline-list {
         position: relative;
         display: flex;
@@ -1800,7 +1889,7 @@
             <span class="person-role" data-i18n="groomRole">The Groom</span>
             <h3 class="person-name" data-i18n="groomFullName">Shobhit Srivastava</h3>
             <p class="person-parents" data-i18n-html="groomParents">
-              Son of <strong>Shri [Father's Name]</strong> &amp; <strong>Smt. [Mother's Name]</strong>
+              Son of <strong>Ragini &amp; K.K. Srivastava</strong>
             </p>
           </article>
 
@@ -1816,10 +1905,10 @@
         <div class="invite-note-box reveal">
           <svg class="ornament cover-sprig" aria-hidden="true"><use href="#motif-sprig" /></svg>
           <p data-i18n="invitePara1">
-            After a great many cups of chai and the warmest blessings of our parents, we are stepping into forever — and the celebrations only feel complete with the people we love in the room.
+            Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏
           </p>
           <p data-i18n="invitePara2">
-            Join us in Agra for three joyful days of rituals, music, laughter, and unhurried feasts. Come early, dance freely, and please do not leave before the photographs.
+            Join us at JR Grand Resort, Agra from 17 to 19 January 2027 for rituals, music, laughter, and warm family celebrations.
           </p>
         </div>
       </section>
@@ -1906,31 +1995,31 @@
 
         <div class="venue-banner reveal">
           <div>
-            <h3 data-i18n="venueName">JR Grand Resort, Agra</h3>
+            <h3 data-i18n="venueName">JR Grand Resort</h3>
             <ul class="venue-details-list">
               <li>
                 <strong data-i18n="lblDate">Wedding Date:</strong>
                 <span data-i18n="weddingFullDate">Monday, 18 January 2027</span>
               </li>
               <li>
-                <strong data-i18n="lblPheras">Pheras Muhurat:</strong>
-                <span data-i18n="pherasTimeVal">After Midnight (12:15 AM onwards) · Covered Mandap Hall</span>
+                <strong data-i18n="lblMainCeremony">Baraat Prasthan &amp; Shubh Vivah:</strong>
+                <span data-i18n="mainCeremonyTimeVal">7:00 PM · Monday, 18 January 2027</span>
               </li>
               <li>
                 <strong data-i18n="lblAddress">Address:</strong>
-                <span data-i18n="venueAddress">JR Grand Resort, Agra, Uttar Pradesh, India</span>
+                <span data-i18n="venueAddress">Fatehpur Sikri Rd, near Sahara, beside Sarai Petrol Pump, Laramda, Agra, UP 283105</span>
               </li>
             </ul>
 
             <a
               class="btn-royal"
               id="googleMapsBtn"
-              href="https://maps.app.goo.gl/7mtVTiUpmzmjYb7a7"
+              href="https://maps.app.goo.gl/ymcPGGmgqNDhQnVr8"
               target="_blank"
               rel="noopener"
               data-i18n="openMapsBtn"
             >
-              Open in Google Maps
+              View Location
             </a>
           </div>
 
@@ -2058,24 +2147,34 @@
           <svg class="ornament chapter-divider" aria-hidden="true"><use href="#motif-divider" /></svg>
 
           <p class="closing-quote" data-i18n="closingMessage">
-            Your presence is the greatest gift we could ask for as Shobhit and Astha begin this beautiful new chapter together. From both of our families, we warmly invite you to join us in Agra and shower the couple with your love, laughter, and lifelong blessings.
+            Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏
           </p>
 
-          <div class="families-row">
-            <div class="family-badge">
-              <strong data-i18n="groomFamily">The Srivastava Family</strong>
-              <span data-i18n="groomFamilySub">Groom's Family</span>
-            </div>
-            <div class="family-badge">
-              <strong data-i18n="brideFamily">Astha's Family</strong>
-              <span data-i18n="brideFamilySub">Bride's Family</span>
-            </div>
+          <div class="swagat-box">
+            <p class="swagat-label" data-i18n="swagatLabel">Swagatotsuk</p>
+            <p class="swagat-names" data-i18n="groomFamily">Ragini &amp; K.K. Srivastava</p>
+            <p class="swagat-sub" data-i18n="groomFamilySub">(The Srivastava Family)</p>
+          </div>
+
+          <div class="contact-pills" aria-label="Family contact numbers">
+            <a class="contact-pill" href="tel:+919412164797">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>9412164797</span>
+            </a>
+            <a class="contact-pill" href="tel:+919410008234">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>9410008234</span>
+            </a>
           </div>
 
           <p class="closing-script">
             <span data-i18n="groomFirst">Shobhit</span> &amp; <span data-i18n="brideFirst">Astha</span>
           </p>
-          <p class="closing-hashtag">#ShobiWedsAasthu · 17 &amp; 18 January 2027 · Agra</p>
+          <p class="closing-hashtag">#ShobiWedsAasthu · 17–19 January 2027 · JR Grand Resort, Agra</p>
         </div>
       </section>
     </main>
@@ -2110,11 +2209,13 @@
            CENTRAL CONFIGURATION (Edit names, parents, WhatsApp, or MP3 here)
            ===================================================================== */
         const CONFIG = {
-          weddingDateISO: '2027-01-18T19:30:00+05:30',
-          icsStartUTC: '20270118T140000Z', // 7:30 PM IST on 18 Jan 2027
-          icsEndUTC: '20270119T003000Z',   // 6:00 AM IST on 19 Jan 2027
-          mapsUrl: 'https://maps.app.goo.gl/7mtVTiUpmzmjYb7a7',
-          // Optional: set digits with country code e.g. '919876543210'.
+          weddingDateISO: '2027-01-18T19:00:00+05:30',
+          icsStartUTC: '20270118T133000Z', // 7:00 PM IST on 18 Jan 2027
+          icsEndUTC: '20270119T043000Z',   // 10:00 AM IST on 19 Jan 2027 (after Vidaai)
+          venueFullAddress:
+            'JR Grand Resort, Fatehpur Sikri Rd, near Sahara, beside Sarai Petrol Pump, Laramda, Agra, UP 283105',
+          mapsUrl: 'https://maps.app.goo.gl/ymcPGGmgqNDhQnVr8',
+          // Optional: set digits with country code e.g. '919412164797'.
           // When empty, WhatsApp opens with the pre-filled message ready to send to any chosen contact.
           whatsappNumber: '',
           // Optional: set a local audio file path e.g. 'assets/wedding-theme.mp3'.
@@ -2156,36 +2257,35 @@
             brideRole: 'The Bride',
             groomFullName: 'Shobhit Srivastava',
             brideFullName: 'Astha',
-            groomParents: "Son of <strong>Shri [Father's Name]</strong> &amp; <strong>Smt. [Mother's Name]</strong>",
+            groomParents: 'Son of <strong>Ragini &amp; K.K. Srivastava</strong>',
             brideParents: "Daughter of <strong>Shri [Father's Name]</strong> &amp; <strong>Smt. [Mother's Name]</strong>",
             invitePara1:
-              'After a great many cups of chai and the warmest blessings of our parents, we are stepping into forever — and the celebrations only feel complete with the people we love in the room.',
+              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
             invitePara2:
-              'Join us in Agra for three joyful days of rituals, music, laughter, and unhurried feasts. Come early, dance freely, and please do not leave before the photographs.',
+              'Join us at JR Grand Resort, Agra from 17 to 19 January 2027 for rituals, music, laughter, and warm family celebrations.',
             eventsEyebrow: 'The Wedding Festivities',
             eventsTitle: 'Celebration Timeline',
             eventsLede:
-              'Tap any ceremony below to view its date, timing, venue, dress code, and pastel theme colour.',
-            timelineHint: '7 ceremonies · JR Grand Resort, Agra',
+              'Tap any ceremony below to view its date, timing, and venue details.',
+            timelineHint: '17–19 January 2027 · JR Grand Resort, Agra',
             expandAll: 'Expand All',
             collapseAll: 'Collapse All',
             lblEventDate: 'Date',
             lblEventTime: 'Time',
             lblEventVenue: 'Venue',
-            lblDressCode: 'Dress Code',
-            lblThemeColour: 'Theme Colour',
             storyEyebrow: 'Moments & Moods',
             storyTitle: 'Our Story',
             storyLede: 'Swipe or tap through the chapters leading up to our Agra winter wedding.',
             venueEyebrow: 'Where We Celebrate',
             venueTitle: 'Venue & Travel',
-            venueName: 'JR Grand Resort, Agra',
+            venueName: 'JR Grand Resort',
             lblDate: 'Wedding Date:',
-            lblPheras: 'Pheras Muhurat:',
-            pherasTimeVal: 'After Midnight (12:15 AM onwards) · Covered Mandap Hall',
+            lblMainCeremony: 'Baraat Prasthan & Shubh Vivah:',
+            mainCeremonyTimeVal: '7:00 PM · Monday, 18 January 2027',
             lblAddress: 'Address:',
-            venueAddress: 'JR Grand Resort, Agra, Uttar Pradesh, India',
-            openMapsBtn: 'Open in Google Maps',
+            venueAddress:
+              'Fatehpur Sikri Rd, near Sahara, beside Sarai Petrol Pump, Laramda, Agra, UP 283105',
+            openMapsBtn: 'View Location',
             travelTrainTitle: 'By Train',
             travelTrainDesc:
               'Agra Cantt (AGC) and Raja Ki Mandi (RKM) are the main stations. January is peak winter season, so we recommend booking tickets early.',
@@ -2213,12 +2313,11 @@
             closingEyebrow: 'With Love & Warmth',
             closingTitle: 'We Await Your Blessings',
             closingMessage:
-              'Your presence is the greatest gift we could ask for as Shobhit and Astha begin this beautiful new chapter together. From both of our families, we warmly invite you to join us in Agra and shower the couple with your love, laughter, and lifelong blessings.',
-            groomFamily: 'The Srivastava Family',
-            groomFamilySub: "Groom's Family",
-            brideFamily: "Astha's Family",
-            brideFamilySub: "Bride's Family",
-            footerMeta: '17 & 18 January 2027 · JR Grand Resort, Agra',
+              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
+            swagatLabel: 'Swagatotsuk',
+            groomFamily: 'Ragini & K.K. Srivastava',
+            groomFamilySub: '(The Srivastava Family)',
+            footerMeta: '17–19 January 2027 · JR Grand Resort, Agra',
             footerCredit: 'Crafted by Shobhit Srivastava',
             replayCover: 'Replay Opening Invitation',
             musicPlay: 'Play Music',
@@ -2254,36 +2353,35 @@
             brideRole: 'वधू',
             groomFullName: 'शोभित श्रीवास्तव',
             brideFullName: 'आस्था',
-            groomParents: 'सुपुत्र <strong>श्री [पिता का नाम]</strong> एवं <strong>श्रीमती [माता का नाम]</strong>',
+            groomParents: 'सुपुत्र <strong>रागिनी एवं के. के. श्रीवास्तव</strong>',
             brideParents: 'सुपुत्री <strong>श्री [पिता का नाम]</strong> एवं <strong>श्रीमती [माता का नाम]</strong>',
             invitePara1:
-              'परिवार के स्नेह और माता-पिता के आशीर्वाद से हम जीवन के इस नए अध्याय की शुरुआत करने जा रहे हैं — और यह उत्सव आप सभी अपनों की उपस्थिति से ही पूर्ण होगा।',
+              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
             invitePara2:
-              'आगरा में रीति-रिवाजों, संगीत, खुशियों और स्वादिष्ट भोज के इन तीन आनंदमय दिनों में पधारें। समय से आइए, दिल खोलकर नाचिए और ढेर सारी यादें साथ ले जाइए।',
+              '17 से 19 जनवरी 2027 तक जेआर ग्रैंड रिसॉर्ट, आगरा में हमारे पावन विवाह उत्सव में सपरिवार पधारें।',
             eventsEyebrow: 'विवाह के मंगल कार्यक्रम',
             eventsTitle: 'कार्यक्रम समय-सारिणी',
             eventsLede:
-              'प्रत्येक रस्म की तिथि, समय, स्थान, ड्रेस कोड और थीम रंग देखने के लिए उस पर टैप करें।',
-            timelineHint: '7 शुभ कार्यक्रम · जेआर ग्रैंड रिसॉर्ट, आगरा',
+              'प्रत्येक कार्यक्रम की तिथि, समय और स्थान देखने के लिए उस पर टैप करें।',
+            timelineHint: '17–19 जनवरी 2027 · जेआर ग्रैंड रिसॉर्ट, आगरा',
             expandAll: 'सभी खोलें',
             collapseAll: 'सभी बंद करें',
             lblEventDate: 'तिथि',
             lblEventTime: 'समय',
             lblEventVenue: 'स्थान',
-            lblDressCode: 'ड्रेस कोड',
-            lblThemeColour: 'थीम रंग',
             storyEyebrow: 'यादें और झलकियाँ',
             storyTitle: 'हमारी कहानी',
             storyLede: 'आगरा में होने वाले हमारे शीतकालीन विवाह की सुंदर झलकियाँ देखने के लिए स्वाइप करें।',
             venueEyebrow: 'उत्सव स्थल',
             venueTitle: 'स्थान एवं यात्रा जानकारी',
-            venueName: 'जेआर ग्रैंड रिसॉर्ट, आगरा',
+            venueName: 'JR Grand Resort',
             lblDate: 'विवाह तिथि:',
-            lblPheras: 'फेरे मुहूर्त:',
-            pherasTimeVal: 'मध्यरात्रि के उपरांत (12:15 AM से) · इनडोर मंडप हॉल',
+            lblMainCeremony: 'Baraat Prasthan & Shubh Vivah:',
+            mainCeremonyTimeVal: '7:00 PM · सोमवार, 18 जनवरी 2027',
             lblAddress: 'पता:',
-            venueAddress: 'जेआर ग्रैंड रिसॉर्ट, आगरा, उत्तर प्रदेश, भारत',
-            openMapsBtn: 'गूगल मैप्स में खोलें',
+            venueAddress:
+              'Fatehpur Sikri Rd, near Sahara, beside Sarai Petrol Pump, Laramda, Agra, UP 283105',
+            openMapsBtn: 'View Location',
             travelTrainTitle: 'ट्रेन द्वारा',
             travelTrainDesc:
               'आगरा कैंट (AGC) और राजा की मंडी (RKM) प्रमुख स्टेशन हैं। जनवरी के मौसम को देखते हुए टिकट पहले से बुक कर लें।',
@@ -2311,12 +2409,11 @@
             closingEyebrow: 'स्नेह एवं सत्कार सहित',
             closingTitle: 'आपके आशीर्वाद की प्रतीक्षा में',
             closingMessage:
-              'शोभित और आस्था के इस नए जीवन सफर की शुरुआत में आपकी गरिमामयी उपस्थिति ही हमारे लिए सबसे बड़ा उपहार है। दोनों परिवारों की ओर से आप सभी को आगरा में सपरिवार पधारने और नवदंपति को अपना स्नेह एवं आशीर्वाद देने का सादर निमंत्रण है।',
-            groomFamily: 'श्रीवास्तव परिवार',
-            groomFamilySub: 'वर पक्ष',
-            brideFamily: 'आस्था का परिवार',
-            brideFamilySub: 'वधू पक्ष',
-            footerMeta: '17 एवं 18 जनवरी 2027 · जेआर ग्रैंड रिसॉर्ट, आगरा',
+              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
+            swagatLabel: 'स्वागतोत्सुक (Swagatotsuk)',
+            groomFamily: 'Ragini & K.K. Srivastava',
+            groomFamilySub: '(The Srivastava Family)',
+            footerMeta: '17–19 जनवरी 2027 · JR Grand Resort, Agra',
             footerCredit: 'शोभित श्रीवास्तव द्वारा निर्मित',
             replayCover: 'प्रारंभिक निमंत्रण फिर से देखें',
             musicPlay: 'संगीत चलाएँ',
@@ -2325,178 +2422,84 @@
         };
 
         /* =====================================================================
-           7 INTERACTIVE WEDDING EVENTS (MATA PUJAN TO RECEPTION)
+           WEDDING EVENT SCHEDULE (17–19 JANUARY 2027, GROUPED BY DATE)
            ===================================================================== */
-        const EVENTS = [
+        const EVENT_GROUPS = [
           {
-            id: 'mata-pujan',
-            swatch: '#F2D8CB',
-            accent: '#B95A3A',
-            symbol: 'ॐ',
-            en: {
-              name: 'Mata Pujan',
-              date: 'Sunday, 17 January 2027',
-              time: '9:00 AM',
-              venue: 'Courtyard Pavilion, JR Grand Resort',
-              dressCode: 'Traditional Ethnic (Kurta / Saree)',
-              themeColour: 'Ivory & Vermilion',
-              desc: 'An auspicious morning prayer seeking the blessings of the Goddess and elders before the wedding festivities begin.'
-            },
-            hi: {
-              name: 'माता पूजन',
-              date: 'रविवार, 17 जनवरी 2027',
-              time: 'प्रातः 9:00 बजे',
-              venue: 'कोर्टयार्ड पैवेलियन, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'पारंपरिक परिधान (कुर्ता / साड़ी)',
-              themeColour: 'आइवरी एवं सिंदूरी',
-              desc: 'विवाह उत्सव के शुभ आरंभ से पूर्व माता रानी और बड़ों का आशीर्वाद लेने हेतु मंगल पूजन।'
-            }
+            enDate: 'Sunday, 17 January 2027',
+            hiDate: 'रविवार, 17 जनवरी 2027',
+            events: [
+              {
+                id: 'bhat-samaroh',
+                swatch: '#F6E0D2',
+                accent: '#B95A3A',
+                symbol: '🙏',
+                time: '2:00 PM',
+                name: 'Bhat Samaroh',
+                desc: 'Pyaar, shagun & family masti'
+              },
+              {
+                id: 'lagan-samaroh',
+                swatch: '#FBEAC4',
+                accent: '#B5841F',
+                symbol: '✨',
+                time: '5:00 PM',
+                name: 'Lagan Samaroh',
+                desc: 'Baat Pakki'
+              },
+              {
+                id: 'mahila-sangeet',
+                swatch: '#F4DCE2',
+                accent: '#A4536E',
+                symbol: '🎶',
+                time: '8:00 PM',
+                name: 'Mahila Sangeet',
+                desc: 'Jashan Di Shaam'
+              }
+            ]
           },
           {
-            id: 'mehendi',
-            swatch: '#DDE8DC',
-            accent: '#4F7A57',
-            symbol: '❀',
-            en: {
-              name: 'Mehendi',
-              date: 'Sunday, 17 January 2027',
-              time: '11:00 AM',
-              venue: 'Garden Lawn, JR Grand Resort',
-              dressCode: 'Festive Brights & Florals',
-              themeColour: 'Sage & Pastel Mint',
-              desc: 'Henna artistry, dholak folk songs, and warm winter sunshine under the garden trees.'
-            },
-            hi: {
-              name: 'मेहंदी',
-              date: 'रविवार, 17 जनवरी 2027',
-              time: 'प्रातः 11:00 बजे',
-              venue: 'गार्डन लॉन, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'रंगीन एवं फ्लोरल उत्सव परिधान',
-              themeColour: 'सेज एवं पेस्टल मिंट',
-              desc: 'मेहंदी की खुशबू, ढोलक के लोकगीत और सर्दियों की गुनगुनी धूप में अपनों संग हँसी-ठिठोली।'
-            }
+            enDate: 'Monday, 18 January 2027',
+            hiDate: 'सोमवार, 18 जनवरी 2027',
+            events: [
+              {
+                id: 'haldi-mela',
+                swatch: '#FBEAC4',
+                accent: '#C48A1D',
+                symbol: '🌼',
+                time: '11:00 AM',
+                name: 'Haldi Mela',
+                desc: ''
+              },
+              {
+                id: 'baraat-prasthan-shubh-vivah',
+                swatch: '#EFE0C6',
+                accent: '#9E3A47',
+                symbol: '🐎',
+                time: '7:00 PM',
+                name: 'Baraat Prasthan & Shubh Vivah',
+                desc: ''
+              }
+            ]
           },
           {
-            id: 'haldi',
-            swatch: '#FBEAC4',
-            accent: '#C48A1D',
-            symbol: '☀',
-            en: {
-              name: 'Haldi',
-              date: 'Sunday, 17 January 2027',
-              time: '3:30 PM',
-              venue: 'Poolside Courtyard, JR Grand Resort',
-              dressCode: 'Shades of Yellow & Marigold (no white outfits!)',
-              themeColour: 'Marigold Mist',
-              desc: 'Turmeric, marigold petals, playful splashes, and golden afternoon laughter.'
-            },
-            hi: {
-              name: 'हल्दी',
-              date: 'रविवार, 17 जनवरी 2027',
-              time: 'दोपहर 3:30 बजे',
-              venue: 'पूलसाइड कोर्टयार्ड, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'पीले एवं गेंदा रंग के परिधान',
-              themeColour: 'मैरीगोल्ड मिस्ट',
-              desc: 'हल्दी की रस्म, गेंदे के फूलों की वर्षा और खुशनुमा दोपहर में मस्ती भरा उत्सव।'
-            }
-          },
-          {
-            id: 'sangeet',
-            swatch: '#F4DCE2',
-            accent: '#A4536E',
-            symbol: '♪',
-            en: {
-              name: 'Sangeet',
-              date: 'Sunday, 17 January 2027',
-              time: '8:00 PM',
-              venue: 'Grand Banquet Hall, JR Grand Resort',
-              dressCode: 'Indo-Western & Shimmer',
-              themeColour: 'Champagne & Blush Rose',
-              desc: 'Family performances, a dance floor that stays open late, and a royal winter dinner.'
-            },
-            hi: {
-              name: 'संगीत',
-              date: 'रविवार, 17 जनवरी 2027',
-              time: 'रात्रि 8:00 बजे',
-              venue: 'ग्रैंड बैंक्वेट हॉल, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'इंडो-वेस्टर्न एवं शिमर परिधान',
-              themeColour: 'शैम्पेन एवं ब्लश रोज़',
-              desc: 'परिवार की शानदार प्रस्तुतियाँ, संगीत की धुनों पर नृत्य और शाही रात्रि भोज।'
-            }
-          },
-          {
-            id: 'baraat',
-            swatch: '#EFE0C6',
-            accent: '#9E3A47',
-            symbol: '♛',
-            en: {
-              name: 'Baraat',
-              date: 'Monday, 18 January 2027',
-              time: '7:30 PM',
-              venue: 'Main Entrance, JR Grand Resort',
-              dressCode: 'Royal Indian Festive & Safas',
-              themeColour: 'Champagne Gold & Crimson',
-              desc: 'The royal wedding procession arrives with dhol, lights, and celebratory dancing at the grand gate.'
-            },
-            hi: {
-              name: 'बारात',
-              date: 'सोमवार, 18 जनवरी 2027',
-              time: 'सायं 7:30 बजे',
-              venue: 'मुख्य प्रवेश द्वार, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'शाही भारतीय परिधान एवं साफा',
-              themeColour: 'शैम्पेन गोल्ड एवं क्रिमसन',
-              desc: 'ढोल-नगाड़ों, रोशनी और उल्लास के साथ वर पक्ष की शाही बारात का भव्य स्वागत।'
-            }
-          },
-          {
-            id: 'pheras',
-            swatch: '#F4EAD5',
-            accent: '#8B6826',
-            symbol: '✦',
-            en: {
-              name: 'Pheras',
-              date: 'Monday, 18 January 2027',
-              time: 'After Midnight (12:15 AM)',
-              venue: 'Covered Mandap Hall, JR Grand Resort',
-              dressCode: 'Traditional Silk & Warm Shawls',
-              themeColour: 'Ivory & Sacred Gold',
-              desc: 'The sacred heart of the wedding — seven vows around the holy fire, indoors and warm.'
-            },
-            hi: {
-              name: 'फेरे',
-              date: 'सोमवार, 18 जनवरी 2027',
-              time: 'मध्यरात्रि 12:15 बजे से',
-              venue: 'इनडोर मंडप हॉल, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'पारंपरिक सिल्क एवं गर्म शॉल',
-              themeColour: 'आइवरी एवं पवित्र स्वर्ण',
-              desc: 'पवित्र अग्नि के समक्ष सात वचन और जीवन भर के साथ का पावन संकल्प।'
-            }
-          },
-          {
-            id: 'reception',
-            swatch: '#E8E0F3',
-            accent: '#765D96',
-            symbol: '❖',
-            en: {
-              name: 'Reception',
-              date: 'Tuesday, 19 January 2027',
-              time: '7:30 PM',
-              venue: 'Grand Lawn & Ballroom, JR Grand Resort',
-              dressCode: 'Formal Indian / Black-Tie Ethnic',
-              themeColour: 'Pastel Lavender & Champagne',
-              desc: 'An elegant evening celebrating the newlyweds with toasts, portraits, and a celebratory banquet.'
-            },
-            hi: {
-              name: 'रिसेप्शन',
-              date: 'मंगलवार, 19 जनवरी 2027',
-              time: 'सायं 7:30 बजे',
-              venue: 'ग्रैंड लॉन एवं बॉलरूम, जेआर ग्रैंड रिसॉर्ट',
-              dressCode: 'फॉर्मल एथनिक / क्लासिक परिधान',
-              themeColour: 'पेस्टल लैवेंडर एवं शैम्पेन',
-              desc: 'नवदंपति के सम्मान में भव्य स्वागत समारोह, स्नेह मिलन एवं प्रीतिभोज।'
-            }
+            enDate: 'Tuesday, 19 January 2027',
+            hiDate: 'मंगलवार, 19 जनवरी 2027',
+            events: [
+              {
+                id: 'vidaai',
+                swatch: '#E8E0F3',
+                accent: '#765D96',
+                symbol: '✦',
+                time: '09:00 AM',
+                name: 'Vidaai - bheegi palken',
+                desc: ''
+              }
+            ]
           }
         ];
+
+        const ALL_EVENT_IDS = EVENT_GROUPS.flatMap((g) => g.events.map((e) => e.id));
 
         /* =====================================================================
            "OUR STORY" PHOTO CAROUSEL — ALL 7 UPLOADED REPOSITORY PHOTOS
@@ -2557,7 +2560,7 @@
            STATE & HELPERS
            ===================================================================== */
         let currentLang = 'en';
-        let openEvents = new Set(['mata-pujan']);
+        let openEvents = new Set(ALL_EVENT_IDS);
         let currentSlide = 0;
 
         const $ = (sel) => document.querySelector(sel);
@@ -2691,11 +2694,11 @@
            ===================================================================== */
         const gcalUrl =
           'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-          '&text=' + encodeURIComponent('Shobhit & Astha Wedding Celebration') +
+          '&text=' + encodeURIComponent('Shobhit & Astha — Baraat Prasthan & Shubh Vivah') +
           '&dates=' + CONFIG.icsStartUTC + '/' + CONFIG.icsEndUTC +
-          '&location=' + encodeURIComponent('JR Grand Resort, Agra, Uttar Pradesh, India') +
+          '&location=' + encodeURIComponent(CONFIG.venueFullAddress) +
           '&details=' + encodeURIComponent(
-            'Join us to celebrate the wedding of Shobhit & Astha in Agra! Maps: ' + CONFIG.mapsUrl
+            'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. Maps: ' + CONFIG.mapsUrl
           );
         $('#googleCalLink').href = gcalUrl;
 
@@ -2712,9 +2715,9 @@
             'DTSTAMP:' + nowStamp,
             'DTSTART:' + CONFIG.icsStartUTC,
             'DTEND:' + CONFIG.icsEndUTC,
-            'SUMMARY:Shobhit & Astha Wedding Celebration',
-            'LOCATION:JR Grand Resort, Agra, Uttar Pradesh, India',
-            'DESCRIPTION:Together with their families, Shobhit and Astha warmly invite you to their wedding celebrations in Agra. Google Maps: ' + CONFIG.mapsUrl,
+            'SUMMARY:Shobhit & Astha — Baraat Prasthan & Shubh Vivah',
+            'LOCATION:' + CONFIG.venueFullAddress,
+            'DESCRIPTION:Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. Swagatotsuk: Ragini & K.K. Srivastava (The Srivastava Family). Contact: 9412164797, 9410008234. Google Maps: ' + CONFIG.mapsUrl,
             'END:VEVENT',
             'END:VCALENDAR'
           ].join('\r\n');
@@ -2738,69 +2741,68 @@
 
         function updateToggleAllText() {
           const dict = COPY[currentLang];
-          const allOpen = openEvents.size === EVENTS.length;
+          const allOpen = openEvents.size === ALL_EVENT_IDS.length;
           toggleAllBtn.textContent = allOpen ? dict.collapseAll : dict.expandAll;
         }
 
         function renderEvents() {
           const dict = COPY[currentLang];
-          timelineEl.innerHTML = EVENTS.map((ev) => {
-            const d = ev[currentLang];
-            const isOpen = openEvents.has(ev.id);
-            return `
-              <article class="event-item ${isOpen ? 'is-open' : ''}" data-event-id="${ev.id}">
-                <button
-                  type="button"
-                  class="event-trigger"
-                  aria-expanded="${isOpen}"
-                  aria-controls="panel-${ev.id}"
-                >
-                  <span class="event-trigger-left">
-                    <span class="event-swatch-dot" style="background:${ev.swatch}; color:${ev.accent};" aria-hidden="true">${ev.symbol}</span>
-                    <span class="event-title-wrap">
-                      <h3 class="event-name">${d.name}</h3>
-                      <p class="event-quick-meta">${d.date} · ${d.time}</p>
+          timelineEl.innerHTML = EVENT_GROUPS.map((group) => {
+            const dateHeading = currentLang === 'hi' ? group.hiDate : group.enDate;
+            const cardsHtml = group.events.map((ev) => {
+              const isOpen = openEvents.has(ev.id);
+              const descHtml = ev.desc ? `<p class="event-desc">${ev.desc}</p>` : '';
+              return `
+                <article class="event-item ${isOpen ? 'is-open' : ''}" data-event-id="${ev.id}">
+                  <button
+                    type="button"
+                    class="event-trigger"
+                    aria-expanded="${isOpen}"
+                    aria-controls="panel-${ev.id}"
+                  >
+                    <span class="event-trigger-left">
+                      <span class="event-swatch-dot" style="background:${ev.swatch}; color:${ev.accent};" aria-hidden="true">${ev.symbol}</span>
+                      <span class="event-title-wrap">
+                        <h3 class="event-name">${ev.name}</h3>
+                        <p class="event-quick-meta">${ev.time}${ev.desc ? ' · ' + ev.desc : ''}</p>
+                      </span>
                     </span>
-                  </span>
-                  <span class="event-chevron" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </span>
-                </button>
-                <div class="event-panel" id="panel-${ev.id}">
-                  <div class="event-panel-inner">
-                    <div class="event-panel-body">
-                      <p class="event-desc">${d.desc}</p>
-                      <div class="event-meta-grid">
-                        <div class="meta-chip">
-                          <span class="meta-chip-label">${dict.lblEventDate}</span>
-                          <span class="meta-chip-val">${d.date}</span>
-                        </div>
-                        <div class="meta-chip">
-                          <span class="meta-chip-label">${dict.lblEventTime}</span>
-                          <span class="meta-chip-val">${d.time}</span>
-                        </div>
-                        <div class="meta-chip">
-                          <span class="meta-chip-label">${dict.lblEventVenue}</span>
-                          <span class="meta-chip-val">${d.venue}</span>
-                        </div>
-                        <div class="meta-chip">
-                          <span class="meta-chip-label">${dict.lblDressCode}</span>
-                          <span class="meta-chip-val">${d.dressCode}</span>
-                        </div>
-                        <div class="meta-chip">
-                          <span class="meta-chip-label">${dict.lblThemeColour}</span>
-                          <span class="meta-chip-val">
-                            <span class="theme-swatch-mini" style="background:${ev.swatch}; border-color:${ev.accent};"></span>
-                            ${d.themeColour}
-                          </span>
+                    <span class="event-chevron" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="event-panel" id="panel-${ev.id}">
+                    <div class="event-panel-inner">
+                      <div class="event-panel-body">
+                        ${descHtml}
+                        <div class="event-meta-grid">
+                          <div class="meta-chip">
+                            <span class="meta-chip-label">${dict.lblEventDate}</span>
+                            <span class="meta-chip-val">${dateHeading}</span>
+                          </div>
+                          <div class="meta-chip">
+                            <span class="meta-chip-label">${dict.lblEventTime}</span>
+                            <span class="meta-chip-val">${ev.time}</span>
+                          </div>
+                          <div class="meta-chip">
+                            <span class="meta-chip-label">${dict.lblEventVenue}</span>
+                            <span class="meta-chip-val">JR Grand Resort, Agra</span>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              `;
+            }).join('');
+
+            return `
+              <div class="timeline-day-group">
+                <h3 class="timeline-day-heading">${dateHeading}</h3>
+                ${cardsHtml}
+              </div>
             `;
           }).join('');
           updateToggleAllText();
@@ -2824,10 +2826,10 @@
         });
 
         toggleAllBtn.addEventListener('click', () => {
-          if (openEvents.size === EVENTS.length) {
+          if (openEvents.size === ALL_EVENT_IDS.length) {
             openEvents.clear();
           } else {
-            EVENTS.forEach((ev) => openEvents.add(ev.id));
+            ALL_EVENT_IDS.forEach((id) => openEvents.add(id));
           }
           renderEvents();
         });
