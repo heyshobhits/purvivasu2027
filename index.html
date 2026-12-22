@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tangerine:wght@700&display=swap"
       rel="stylesheet"
     />
 
@@ -38,7 +38,7 @@
         --gold: #c89f4b;
         --gold-bright: #e4c47a;
         --gold-pale: #f3e2bc;
-        --gold-deep: #966f24;
+        --gold-deep: #805b16;
 
         --ink: #320b15;
         --ink-body: #4f2530;
@@ -53,6 +53,7 @@
         --shadow-hover: 0 20px 44px rgba(74, 14, 28, 0.15);
 
         --font-script: 'Great Vibes', cursive;
+        --font-names: 'Tangerine', var(--font-serif);
         --font-serif: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
         --font-hi: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
 
@@ -158,6 +159,10 @@
         pointer-events: none;
       }
 
+      .opening-cover:not(.is-opened) .cover-sprig {
+        animation: section-arrive 650ms var(--ease-out);
+      }
+
       .cover-lang-btn {
         position: absolute;
         top: 18px;
@@ -185,7 +190,6 @@
         width: min(88vw, 590px);
         height: min(88vw, 590px);
         color: rgba(228, 196, 122, 0.14);
-        animation: slowSpin 75s linear infinite;
         pointer-events: none;
       }
 
@@ -531,7 +535,6 @@
         transform: translate(-50%, -50%);
         color: rgba(228, 196, 122, 0.11);
         pointer-events: none;
-        animation: slowSpinCenter 95s linear infinite;
       }
 
       .hero-card {
@@ -704,15 +707,15 @@
         color: var(--ink-muted);
       }
 
-      .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+      .reveal.is-visible {
+        animation: section-arrive 480ms var(--ease-out);
       }
 
-      .reveal.is-visible {
-        opacity: 1;
-        transform: none;
+      .reveal:focus-within { animation: none; }
+
+      @keyframes section-arrive {
+        from { opacity: 0.55; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
       }
 
       /* =========================================================================
@@ -759,6 +762,7 @@
       }
 
       .person-floral-crest {
+        display: block;
         width: 96px;
         height: 28px;
         margin: 0 auto 12px;
@@ -784,6 +788,26 @@
         font-weight: 700;
         color: var(--maroon-deep);
         line-height: 1.2;
+      }
+
+      html[lang='en'] :is(.cover-names, .hero-names, .person-name, .closing-script) {
+        font-family: var(--font-names);
+        font-weight: 700;
+      }
+
+      html[lang='en'] :is(.cover-names, .hero-names) {
+        font-size: clamp(2.15rem, 7.5vw, 4.65rem);
+        line-height: 1.16;
+      }
+
+      html[lang='en'] .person-name {
+        font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+        line-height: 1.3;
+      }
+
+      html[lang='en'] .person-nick {
+        font-family: var(--font-serif);
+        font-size: 0.83em;
       }
 
       .person-nick {
@@ -1052,6 +1076,7 @@
       }
 
       .venue-photo-frame {
+        display: block;
         border-radius: var(--radius-md);
         overflow: hidden;
         border: 2px solid var(--gold);
@@ -1063,6 +1088,15 @@
         height: 255px;
         object-fit: cover;
       }
+
+      .venue-photo { margin: 0; min-width: 0; }
+      .venue-photo figcaption {
+        margin-top: 8px;
+        color: var(--ink-muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .venue-photo figcaption a { text-decoration: underline; text-underline-offset: 0.14em; }
 
       .travel-grid {
         display: grid;
@@ -1110,10 +1144,11 @@
          11. BLESSINGS & WISHES SECTION (WHATSAPP)
          ========================================================================= */
       .blessings-card {
+        --field-inset: clamp(12px, 3vw, 18px);
         position: relative;
         max-width: 660px;
         margin: 0 auto;
-        padding: clamp(28px, 5vw, 46px);
+        padding: clamp(16px, 5vw, 46px);
         background: linear-gradient(180deg, var(--ivory-card) 0%, var(--blush-soft) 100%);
         border: 1.5px solid var(--border-gold-strong);
         border-radius: var(--radius-lg);
@@ -1122,6 +1157,7 @@
 
       .form-label {
         display: block;
+        padding-inline: calc(var(--field-inset) + 1px);
         margin-bottom: 10px;
         font-size: 1rem;
         font-weight: 700;
@@ -1130,18 +1166,25 @@
       }
 
       .form-textarea {
+        display: block;
         width: 100%;
         min-height: 140px;
-        padding: 15px 18px;
-        border: 1.5px solid var(--border-gold-strong);
+        padding: 15px var(--field-inset);
+        border: 1px solid var(--border-gold-strong);
         border-radius: var(--radius-sm);
         background: var(--ivory);
         color: var(--ink);
         font-family: inherit;
         font-size: 1.08rem;
         line-height: 1.6;
+        text-align: start;
         resize: vertical;
         transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .form-textarea::placeholder {
+        color: var(--ink-muted);
+        opacity: 1;
       }
 
       .form-textarea:focus {
@@ -1151,6 +1194,7 @@
       }
 
       .form-error {
+        padding-inline: calc(var(--field-inset) + 1px);
         margin: 8px 0 14px;
         min-height: 1.3em;
         font-size: 0.92rem;
@@ -1164,7 +1208,7 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        padding: 15px 24px;
+        padding: 15px clamp(12px, 4vw, 24px);
         border: 1.5px solid rgba(255, 255, 255, 0.25);
         border-radius: var(--radius-pill);
         background: linear-gradient(135deg, #219653 0%, #166f3b 100%);
@@ -1175,6 +1219,10 @@
         text-transform: uppercase;
         box-shadow: 0 10px 24px rgba(22, 111, 59, 0.26);
         transition: transform 0.22s var(--ease-out), filter 0.22s;
+      }
+
+      .btn-whatsapp svg {
+        flex: none;
       }
 
       .btn-whatsapp:hover,
@@ -1234,15 +1282,6 @@
         border: 1px solid rgba(228, 196, 122, 0.45);
       }
 
-      .swagat-label {
-        margin: 0 0 8px;
-        font-size: 0.88rem;
-        font-weight: 700;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--gold-bright);
-      }
-
       .swagat-names {
         margin: 0;
         font-size: clamp(1.22rem, 3.2vw, 1.48rem);
@@ -1256,6 +1295,36 @@
         font-size: 1.02rem;
         color: var(--gold-pale);
       }
+
+      .family-notes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      @media (min-width: 700px) {
+        .family-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .family-note {
+        padding: clamp(14px, 3vw, 22px);
+        border: 1px solid rgba(228, 196, 122, 0.45);
+        border-radius: var(--radius-md);
+        background: rgba(255, 252, 247, 0.07);
+        color: var(--ivory);
+        overflow-wrap: anywhere;
+      }
+      .family-note h3 {
+        margin: 0 0 8px;
+        font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+        line-height: 1.25;
+        color: var(--gold-bright);
+      }
+      .family-note ul { list-style: none; padding: 0; margin: 0; }
+      .family-note li + li { margin-top: 3px; }
+      .family-note p { margin: 0; }
+      .family-note--child { grid-column: 1 / -1; width: min(100%, 430px); justify-self: center; }
+      .family-note-ornament { display: block; width: 76px; height: 24px; margin: 0 auto 5px; color: var(--gold-bright); }
 
       .contact-pills {
         display: flex;
@@ -1430,12 +1499,42 @@
         50% { height: 14px; }
       }
 
+      :focus-visible {
+        outline: 3px solid #fffdf9;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 7px #631528;
+      }
+      .form-textarea:focus-visible { outline: 3px solid var(--maroon); }
+      [id] { scroll-margin-block-start: calc(var(--header-h) + 1rem); }
+      .opening-cover {
+        overflow: auto;
+        align-items: safe center;
+        padding-block: 74px 24px;
+        overscroll-behavior: contain;
+      }
+      .golden-frame { flex-shrink: 0; }
+      .golden-frame .frame-corner { width: clamp(24px, 8vw, 46px); height: clamp(24px, 8vw, 46px); }
+      .cover-blessings { padding-inline: 12px; text-wrap: balance; }
+      .cover-lang-btn, .menu-toggle, .lang-pill, .music-fab, .replay-link, .contact-pill { min-height: 44px; }
+      .menu-toggle { min-width: 44px; }
+      .mobile-drawer { overflow: auto; justify-content: safe center; gap: 8px; }
+      .mobile-drawer:not([hidden]) { animation: section-arrive 260ms var(--ease-out); }
+      .mobile-drawer a { display: grid; place-items: center; min-height: 44px; }
+      .event-card-title, .person-name, .person-parents { overflow-wrap: anywhere; }
+      .cd-num { font-variant-numeric: tabular-nums; }
+      .btn-whatsapp { background: linear-gradient(135deg, #187542, #125b31); }
+      .venue-photo-frame img { transition: transform 480ms var(--ease-out); }
+      @media (hover: hover) and (pointer: fine) {
+        .venue-photo-frame:hover img { transform: scale(1.025); }
+      }
+      @media (hover: none) {
+        .person-card:hover, .floral-event-card:hover, .btn-whatsapp:hover { transform: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
         *::after {
-          animation-duration: 0.001ms !important;
-          animation-iteration-count: 1 !important;
+          animation: none !important;
           transition-duration: 0.001ms !important;
           scroll-behavior: auto !important;
         }
@@ -1562,6 +1661,7 @@
             id="menuToggle"
             aria-label="Open navigation menu"
             aria-expanded="false"
+            aria-controls="mobileDrawer"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -1571,15 +1671,15 @@
       </div>
     </header>
 
-    <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
       <a href="#couple" data-i18n="navCouple">Couple</a>
       <a href="#events" data-i18n="navEvents">Events</a>
       <a href="#venue" data-i18n="navVenue">Venue</a>
       <a href="#blessings" data-i18n="navBlessings">Blessings</a>
       <a href="#family" data-i18n="navFamily">Family</a>
-    </div>
+    </nav>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <!-- =====================================================================
            ROYAL MAROON HERO + LIVE COUNTDOWN + ADD TO CALENDAR
            ===================================================================== -->
@@ -1609,7 +1709,7 @@
           <svg class="ornament chapter-divider" aria-hidden="true"><use href="#motif-divider" /></svg>
 
           <p class="countdown-heading" data-i18n="countdownHeading">Counting down to the wedding</p>
-          <div class="countdown-grid" id="countdown" aria-live="polite">
+          <div class="countdown-grid" id="countdown">
             <div class="cd-box">
               <span class="cd-num" data-unit="days">00</span>
               <span class="cd-label" data-i18n="cdDays">Days</span>
@@ -1682,7 +1782,7 @@
 
         <div class="invite-note-box reveal">
           <p data-i18n="invitePara1">
-            Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏
+            We warmly invite you and your family to join us in celebrating our wedding. It would mean so much to share this joyful occasion with you.
           </p>
         </div>
       </section>
@@ -1745,13 +1845,20 @@
             </a>
           </div>
 
-          <div class="venue-photo-frame">
+          <figure class="venue-photo">
+          <picture class="venue-photo-frame">
+            <source srcset="assets/taj-mahal-agra.webp" type="image/webp" />
             <img
-              src="assets/g5-agra.jpg"
-              alt="Agra at sunrise with soft morning light"
+              src="assets/taj-mahal-agra.jpg"
+              alt="Front view of the white marble Taj Mahal and its four minarets in Agra"
               loading="lazy"
+              decoding="async"
+              width="1200"
+              height="789"
             />
-          </div>
+          </picture>
+          <figcaption lang="en">Taj Mahal, Agra. © <a href="https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India.jpg">Yann Forget / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized.</figcaption>
+          </figure>
         </div>
 
         <div class="travel-grid">
@@ -1800,8 +1907,8 @@
           </label>
           <textarea
             id="blessingNote"
-            name="blessingNote"
             class="form-textarea"
+            aria-describedby="blessingError"
             required
             placeholder="Write your blessings, wishes, or a warm note for Shobhit & Astha..."
           ></textarea>
@@ -1831,15 +1938,37 @@
           <svg class="ornament chapter-divider" aria-hidden="true"><use href="#motif-divider" /></svg>
 
           <p class="closing-quote" data-i18n="closingMessage">
-            Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏
+            We warmly invite you and your family to join us in celebrating our wedding. It would mean so much to share this joyful occasion with you.
           </p>
 
           <div class="swagat-box">
-            <p class="swagat-label" data-i18n="swagatLabel">Swagatotsuk</p>
             <p class="swagat-names" data-i18n="groomFamily">
               Smt. Ragini Srivastava &amp; Shri Krishan Kumar Srivastava (K.K.)
             </p>
             <p class="swagat-sub" data-i18n="groomFamilySub">(The Srivastava Family)</p>
+          </div>
+
+          <div class="family-notes" lang="en">
+            <section class="family-note reveal" aria-labelledby="family-rsvp">
+              <h3 id="family-rsvp">R.S.V.P.</h3>
+              <ul role="list">
+                <li>Shivangi - Ayush</li>
+                <li>Shailly - Himanshu</li>
+                <li>Abhishek &amp; Vikram</li>
+              </ul>
+            </section>
+            <section class="family-note reveal" aria-labelledby="family-compliments">
+              <h3 id="family-compliments">With Best Compliments From</h3>
+              <ul role="list">
+                <li>Ashok Sumar Srivastava - Kusum</li>
+                <li>Narendra Kumar Srivastava - Shashi</li>
+              </ul>
+            </section>
+            <section class="family-note family-note--child reveal" aria-labelledby="family-child">
+              <svg class="ornament family-note-ornament" aria-hidden="true"><use href="#motif-sprig" /></svg>
+              <h3 id="family-child">Child Request</h3>
+              <p>Shreedha, Avyukt and the newborn baby boy</p>
+            </section>
           </div>
 
           <div class="contact-pills" aria-label="Family contact numbers">
@@ -1948,7 +2077,7 @@
             brideParents:
               'Daughter of <strong>Smt. Usha Nigam</strong> and <strong>Late Shri Vijay Narayan Nigam.</strong>',
             invitePara1:
-              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
+              'We warmly invite you and your family to join us in celebrating our wedding. It would mean so much to share this joyful occasion with you.',
             eventsEyebrow: 'The Royal Festivities',
             eventsTitle: 'Wedding Celebrations',
             eventsLede:
@@ -1984,8 +2113,7 @@
             closingEyebrow: 'With Love & Warmth',
             closingTitle: 'We Await Your Blessings',
             closingMessage:
-              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
-            swagatLabel: 'Swagatotsuk',
+              'We warmly invite you and your family to join us in celebrating our wedding. It would mean so much to share this joyful occasion with you.',
             groomFamily: 'Smt. Ragini Srivastava & Shri Krishan Kumar Srivastava (K.K.)',
             groomFamilySub: '(The Srivastava Family)',
             footerMeta: '17–19 January 2027 · JR Grand Resort, Agra',
@@ -2028,7 +2156,7 @@
             brideParents:
               'सुपुत्री <strong>श्रीमती ऊषा निगम</strong> एवं <strong>स्व. श्री विजय नारायण निगम</strong>',
             invitePara1:
-              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
+              'हम आपको सपरिवार अपने विवाह समारोह में सादर आमंत्रित करते हैं। इस खुशी के अवसर पर आपका साथ हमारे लिए बहुत मायने रखता है।',
             eventsEyebrow: 'विवाह के मंगल कार्यक्रम',
             eventsTitle: 'विवाह उत्सव कार्यक्रम',
             eventsLede:
@@ -2063,8 +2191,7 @@
             closingEyebrow: 'स्नेह एवं सत्कार सहित',
             closingTitle: 'आपके आशीर्वाद की प्रतीक्षा में',
             closingMessage:
-              'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. 🙏',
-            swagatLabel: 'स्वागतोत्सुक (Swagatotsuk)',
+              'हम आपको सपरिवार अपने विवाह समारोह में सादर आमंत्रित करते हैं। इस खुशी के अवसर पर आपका साथ हमारे लिए बहुत मायने रखता है।',
             groomFamily: 'Smt. Ragini Srivastava & Shri Krishan Kumar Srivastava (K.K.)',
             groomFamilySub: '(The Srivastava Family)',
             footerMeta: '17–19 जनवरी 2027 · JR Grand Resort, Agra',
@@ -2155,21 +2282,45 @@
            OPENING COVER CURTAIN
            ===================================================================== */
         const openingCover = $('#openingCover');
+        const main = $('#top');
+        const background = ['#siteHeader', '#mobileDrawer', '#top', '.site-footer', '#musicToggle'].map($);
+        const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+        const openButton = $('#openInviteBtn');
+        const replayButton = $('#replayCoverBtn');
+        let replayed = false;
 
         function openInvitation() {
+          background.forEach((element) => { element.inert = false; });
           openingCover.classList.add('is-opened');
+          openingCover.inert = true;
           document.body.classList.remove('cover-locked');
-          triggerReveals();
+          (replayed ? replayButton : main).focus({ preventScroll: true });
         }
 
         function replayInvitation() {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          replayed = true;
+          setDrawer(false);
+          openingCover.inert = false;
           openingCover.classList.remove('is-opened');
           document.body.classList.add('cover-locked');
+          openButton.focus();
+          background.forEach((element) => { element.inert = true; });
         }
 
-        $('#openInviteBtn').addEventListener('click', openInvitation);
-        $('#replayCoverBtn').addEventListener('click', replayInvitation);
+        openButton.addEventListener('click', openInvitation);
+        replayButton.addEventListener('click', replayInvitation);
+        openingCover.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') { openInvitation(); return; }
+          if (event.key !== 'Tab') return;
+          const first = $('#coverLangToggle');
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            openButton.focus();
+          } else if (!event.shiftKey && document.activeElement === openButton) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
 
         /* =====================================================================
            ENGLISH / HINDI LANGUAGE TOGGLE
@@ -2191,6 +2342,7 @@
 
           $('#blessingNote').placeholder = dict.blessingPlaceholder;
           renderEvents();
+          triggerReveals();
           updateMusicButtonText();
         }
 
@@ -2210,20 +2362,50 @@
         function setDrawer(open) {
           mobileDrawer.hidden = !open;
           menuToggle.setAttribute('aria-expanded', String(open));
+          menuToggle.setAttribute('aria-label', currentLang === 'hi'
+            ? (open ? 'नेविगेशन मेनू बंद करें' : 'नेविगेशन मेनू खोलें')
+            : (open ? 'Close navigation menu' : 'Open navigation menu'));
         }
 
-        menuToggle.addEventListener('click', () => setDrawer(mobileDrawer.hidden));
+        menuToggle.addEventListener('click', () => {
+          setDrawer(mobileDrawer.hidden);
+          if (!mobileDrawer.hidden) mobileDrawer.querySelector('a').focus();
+        });
         mobileDrawer.addEventListener('click', (e) => {
-          if (e.target.tagName === 'A') setDrawer(false);
+          const link = e.target.closest('a');
+          if (!link) return;
+          const section = $(link.hash);
+          setDrawer(false);
+          section.setAttribute('tabindex', '-1');
+          section.focus({ preventScroll: true });
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !mobileDrawer.hidden) {
+            setDrawer(false);
+            menuToggle.focus();
+          }
+        });
+        document.addEventListener('focusin', (event) => {
+          if (!mobileDrawer.hidden && event.target !== menuToggle && !mobileDrawer.contains(event.target)) {
+            setDrawer(false);
+          }
+        });
+        matchMedia('(min-width: 820px)').addEventListener('change', (event) => {
+          if (event.matches) setDrawer(false);
         });
 
         const progressBar = $('#scrollProgress');
+        let progressFrame = 0;
         window.addEventListener(
           'scroll',
           () => {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-            progressBar.style.transform = 'scaleX(' + ratio + ')';
+            if (progressFrame) return;
+            progressFrame = requestAnimationFrame(() => {
+              progressFrame = 0;
+              const max = document.documentElement.scrollHeight - window.innerHeight;
+              const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+              progressBar.style.transform = 'scaleX(' + ratio + ')';
+            });
           },
           { passive: true }
         );
@@ -2247,12 +2429,10 @@
           const str = pad2(val);
           if (el.textContent === str) return;
           el.textContent = str;
-          el.classList.remove('tick');
-          void el.offsetWidth;
-          el.classList.add('tick');
         }
 
         function tickCountdown() {
+          if (document.hidden) return;
           const diff = targetMs - Date.now();
           if (diff <= 0) {
             ['days', 'hours', 'minutes', 'seconds'].forEach((k) => setCd(k, 0));
@@ -2267,6 +2447,7 @@
 
         tickCountdown();
         setInterval(tickCountdown, 1000);
+        document.addEventListener('visibilitychange', tickCountdown);
 
         /* =====================================================================
            ADD TO CALENDAR (.ics FILE + GOOGLE CALENDAR)
@@ -2277,7 +2458,7 @@
           '&dates=' + CONFIG.icsStartUTC + '/' + CONFIG.icsEndUTC +
           '&location=' + encodeURIComponent(CONFIG.venueFullAddress) +
           '&details=' + encodeURIComponent(
-            'Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. Maps: ' + CONFIG.mapsUrl
+            COPY.en.invitePara1 + ' Maps: ' + CONFIG.mapsUrl
           );
         $('#googleCalLink').href = gcalUrl;
 
@@ -2296,7 +2477,7 @@
             'DTEND:' + CONFIG.icsEndUTC,
             'SUMMARY:Shobhit (Vasu) & Astha (Purvi) — Baraat Prasthan & Shubh Vivah',
             'LOCATION:' + CONFIG.venueFullAddress,
-            'DESCRIPTION:Aap sabhi parivar sahit zaroor padharein aur is khushi ke mauke ki shobha badhayein. Swagatotsuk: Smt. Ragini Srivastava & Shri Krishan Kumar Srivastava (K.K.) (The Srivastava Family). Google Maps: ' + CONFIG.mapsUrl,
+            'DESCRIPTION:' + COPY.en.invitePara1 + ' Smt. Ragini Srivastava & Shri Krishan Kumar Srivastava (K.K.) (The Srivastava Family). Google Maps: ' + CONFIG.mapsUrl,
             'END:VEVENT',
             'END:VCALENDAR'
           ].join('\r\n');
@@ -2324,7 +2505,7 @@
             const cardsHtml = group.events.map((ev) => {
               const descHtml = ev.desc ? `<p class="event-card-desc">${ev.desc}</p>` : '';
               return `
-                <article class="floral-event-card">
+                <article class="floral-event-card reveal">
                   <div class="event-medallion" aria-hidden="true">${ev.symbol}</div>
                   <span class="event-time-badge">${ev.time}</span>
                   <h4 class="event-card-title">${ev.name}</h4>
@@ -2335,7 +2516,7 @@
             }).join('');
 
             return `
-              <div class="day-block reveal is-visible">
+              <div class="day-block">
                 <div class="day-banner">
                   <div class="day-banner-left">
                     <span class="day-badge">${dayLabel}</span>
@@ -2359,19 +2540,24 @@
         const blessingError = $('#blessingError');
 
         blessingInput.addEventListener('input', () => {
-          if (blessingInput.value.trim()) blessingError.textContent = '';
+          if (blessingInput.value.trim()) {
+            blessingError.textContent = '';
+            blessingInput.removeAttribute('aria-invalid');
+          }
         });
 
         $('#blessingsForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const note = blessingInput.value.trim();
           if (!note) {
+            blessingInput.setAttribute('aria-invalid', 'true');
             blessingError.textContent = COPY[currentLang].blessingRequiredErr;
             blessingInput.focus();
             return;
           }
 
           blessingError.textContent = '';
+          blessingInput.removeAttribute('aria-invalid');
           const waUrl =
             'https://wa.me/' +
             CONFIG.blessingsWhatsappTarget +
@@ -2394,6 +2580,7 @@
         function updateMusicButtonText() {
           const dict = COPY[currentLang];
           musicLabel.textContent = isPlaying ? dict.musicPause : dict.musicPlay;
+          musicToggle.removeAttribute('aria-label');
           musicToggle.setAttribute('aria-pressed', String(isPlaying));
           musicToggle.classList.toggle('is-playing', isPlaying);
         }
@@ -2425,28 +2612,26 @@
         /* =====================================================================
            SCROLL REVEAL ANIMATIONS
            ===================================================================== */
+        const revealObserver = 'IntersectionObserver' in window
+          ? new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              if (!motionPreference.matches && openingCover.inert) entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.08 })
+          : null;
+
         function triggerReveals() {
-          const items = $$('.reveal');
-          if (!('IntersectionObserver' in window)) {
-            items.forEach((el) => el.classList.add('is-visible'));
-            return;
-          }
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              });
-            },
-            { threshold: 0.1 }
-          );
-          items.forEach((el) => io.observe(el));
+          if (!revealObserver) return;
+          revealObserver.disconnect();
+          if (!motionPreference.matches) $$('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
         }
 
         // Initial render
+        background.forEach((element) => { element.inert = true; });
         applyLanguage('en');
-        triggerReveals();
+        openButton.focus({ preventScroll: true });
       })();
     </script>
   </body>
